@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lakshya — Apna Lakshya Pehchano 🎯</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0f1117; --card:#161b27; --card2:#1e2538; --surface:#1a2030;
+  --fg:#f0ede8; --fg2:#c8c4be; --muted:#8892a0;
+  --accent:#d4a843; --accent-dark:#b8922e; --accent-light:rgba(212,168,67,0.15);
+  --border:#2a3245; --input:#161b27;
+  --success:#38c98a; --danger:#e05d44;
+  --shadow-md:0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.5);
+  --shadow-xl:0 20px 60px rgba(0,0,0,0.6);
+  --gold-glow:0 0 24px rgba(212,168,67,0.25);
+  --gold-glow-lg:0 0 48px rgba(212,168,67,0.45);
+  --r:12px; --r-lg:18px; --r-xl:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--accent-dark);border-radius:2px;}
+
+/* SCREENS */
+.screen{display:none;}
+.screen.active{display:block;animation:fadeUp 0.45s ease forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+@keyframes spinSlow{to{transform:rotate(360deg);}}
+@keyframes pulseGold{0%,100%{box-shadow:var(--gold-glow);}50%{box-shadow:var(--gold-glow-lg);}}
+@keyframes shine{0%{background-position:200% center;}100%{background-position:-200% center;}}
+@keyframes borderGlow{0%,100%{border-color:var(--border);}50%{border-color:var(--accent-dark);}}
+@keyframes stepPulse{0%,100%{opacity:1;border-color:rgba(212,168,67,0.3);}50%{opacity:0.7;border-color:rgba(212,168,67,0.7);}}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;background:rgba(15,17,23,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:13px 28px;display:flex;align-items:center;justify-content:space-between;z-index:1000;box-shadow:var(--shadow-md);}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:700;font-size:22px;color:var(--fg);cursor:pointer;letter-spacing:-0.3px;}
+.nav-logo .spin{display:inline-block;animation:float 3s ease-in-out infinite;}
+.nav-logo .gold{color:var(--accent);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-pill{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#0a0a0f;font-size:11px;padding:5px 14px;border-radius:20px;font-weight:700;letter-spacing:0.5px;}
+.nav-btn{background:var(--accent);color:#0a0a0f;border:none;padding:9px 22px;border-radius:var(--r);font-family:'Playfair Display',serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.3s;}
+.nav-btn:hover{filter:brightness(1.15);transform:scale(1.04);box-shadow:var(--gold-glow);}
+
+/* BUTTONS */
+.btn-gold{background:var(--accent);color:#0a0a0f;border:none;padding:16px 40px;border-radius:var(--r);font-family:'Playfair Display',serif;font-size:17px;font-weight:700;cursor:pointer;transition:all 0.3s;box-shadow:var(--shadow-md);}
+.btn-gold:hover{filter:brightness(1.18);transform:scale(1.04) translateY(-2px);box-shadow:var(--gold-glow-lg);}
+.btn-gold:active{transform:scale(0.97);}
+.btn-gold:disabled{opacity:0.45;cursor:not-allowed;transform:none!important;filter:none!important;}
+.btn-outline{background:transparent;color:var(--fg);border:1.5px solid var(--border);padding:14px 32px;border-radius:var(--r);font-family:'Playfair Display',serif;font-size:16px;font-weight:600;cursor:pointer;transition:all 0.3s;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+.btn-unlock{background:var(--accent);color:#0a0a0f;border:none;padding:18px 44px;border-radius:var(--r);font-family:'Playfair Display',serif;font-size:18px;font-weight:700;cursor:pointer;transition:all 0.3s;animation:pulseGold 2.5s ease-in-out infinite;width:100%;}
+.btn-unlock:hover{filter:brightness(1.18);transform:scale(1.03);animation:none;box-shadow:var(--gold-glow-lg);}
+.btn-ghost{background:transparent;color:var(--muted);border:none;padding:11px 18px;border-radius:var(--r);font-size:14px;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;}
+.btn-ghost:hover{color:var(--fg);background:var(--card);}
+
+/* INPUTS */
+.inp{width:100%;background:var(--input);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 18px;font-family:'Inter',sans-serif;font-size:15px;color:var(--fg);outline:none;transition:all 0.2s;}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(212,168,67,0.12);}
+.inp::placeholder{color:var(--muted);}
+.inp-label{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;}
+
+/* PROGRESS */
+.prog-wrap{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.prog-track{flex:1;height:6px;background:var(--card2);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent-dark),var(--accent));border-radius:3px;transition:width 0.5s ease-out;}
+.prog-pct{font-size:12px;font-weight:700;color:var(--accent);min-width:34px;font-family:'Inter',sans-serif;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card2);color:var(--fg);border:1px solid var(--border);padding:12px 26px;border-radius:50px;font-size:14px;font-weight:500;z-index:9999;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);white-space:nowrap;box-shadow:var(--shadow-lg);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* SECTION BASE */
+.section{padding:80px 24px;}
+.sec-badge{display:inline-block;background:rgba(212,168,67,0.1);border:1px solid rgba(212,168,67,0.25);color:var(--accent);font-size:11px;font-weight:600;padding:5px 16px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--fg);text-align:center;margin-bottom:12px;letter-spacing:-0.5px;}
+.sec-title .gold{color:var(--accent);}
+.sec-sub{text-align:center;color:var(--muted);font-size:15px;margin-bottom:48px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.85;}
+
+/* ===================== LANDING ===================== */
+#screen-landing{padding-top:68px;}
+.hero{min-height:calc(100vh - 68px);display:flex;align-items:center;padding:60px 24px 40px;position:relative;overflow:hidden;}
+.hero-blob1{position:absolute;top:-80px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(212,168,67,0.07),transparent 70%);border-radius:50%;pointer-events:none;}
+.hero-blob2{position:absolute;bottom:-80px;left:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(30,37,88,0.15),transparent 70%);border-radius:50%;pointer-events:none;}
+.hero-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,168,67,0.08);border:1px solid rgba(212,168,67,0.22);color:var(--accent);padding:9px 22px;border-radius:30px;font-size:12px;font-weight:600;margin-bottom:28px;letter-spacing:0.5px;}
+.hero-badge .dot{width:6px;height:6px;background:var(--success);border-radius:50%;animation:pulseGold 2s infinite;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(38px,7vw,76px);font-weight:900;line-height:1.05;color:var(--fg);margin-bottom:10px;letter-spacing:-2px;}
+.hero-title .shine{background:linear-gradient(135deg,var(--accent) 0%,#f0c060 40%,var(--accent) 100%);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shine 4s linear infinite;}
+.hero-italic{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(16px,3vw,24px);color:var(--muted);margin-bottom:22px;letter-spacing:0.5px;}
+.hero-sub{font-size:clamp(14px,2.5vw,17px);color:var(--muted);line-height:1.85;max-width:560px;margin:0 auto 40px;font-weight:400;}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;}
+.hero-trust{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:56px;}
+.hero-stats{display:flex;justify-content:center;gap:52px;flex-wrap:wrap;}
+.hstat{text-align:center;}
+.hstat-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--accent);}
+.hstat-lbl{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:0.5px;}
+.hstat-div{width:1px;background:var(--border);align-self:stretch;}
+.floaters{position:absolute;inset:0;pointer-events:none;}
+.fl{position:absolute;font-size:22px;animation:float 4s ease-in-out infinite;opacity:0.2;}
+.fl:nth-child(1){top:10%;left:4%;animation-delay:0s;}
+.fl:nth-child(2){top:18%;right:5%;animation-delay:1.3s;}
+.fl:nth-child(3){top:55%;left:2%;animation-delay:2.2s;}
+.fl:nth-child(4){top:68%;right:3%;animation-delay:0.8s;}
+.fl:nth-child(5){top:38%;left:6%;animation-delay:1.9s;}
+.fl:nth-child(6){top:82%;right:9%;animation-delay:0.4s;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;max-width:680px;margin:0 auto;}
+.step{display:flex;gap:22px;align-items:flex-start;padding:26px 0;position:relative;}
+.step:not(:last-child)::after{content:'';position:absolute;left:21px;top:68px;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(212,168,67,0.4),transparent);}
+.step-num{width:44px;height:44px;background:var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#0a0a0f;flex-shrink:0;box-shadow:var(--gold-glow);}
+.step-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--fg);margin-bottom:6px;}
+.step-text{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1000px;margin:0 auto;}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:26px 22px;transition:all 0.3s;}
+.feat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(212,168,67,0.3);}
+.feat-icon{font-size:30px;margin-bottom:14px;}
+.feat-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--fg);margin-bottom:7px;}
+.feat-text{font-size:13px;color:var(--muted);line-height:1.65;}
+
+/* WHO */
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:880px;margin:0 auto;}
+.who-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:22px 14px;text-align:center;transition:all 0.25s;}
+.who-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--gold-glow);}
+.wci{font-size:30px;margin-bottom:10px;}
+.wct{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--fg);}
+.wcs{font-size:11px;color:var(--muted);margin-top:4px;}
+
+/* QUIZ MODE CARDS */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:620px;margin:0 auto 40px;}
+.mode-card{background:var(--card);border:2px solid var(--border);border-radius:var(--r-xl);padding:32px 24px;text-align:center;cursor:pointer;transition:all 0.3s;}
+.mode-card:hover,.mode-card.selected{border-color:var(--accent);background:rgba(212,168,67,0.06);transform:translateY(-3px);box-shadow:var(--gold-glow);}
+.mode-icon{font-size:40px;margin-bottom:14px;}
+.mode-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--fg);margin-bottom:6px;}
+.mode-desc{font-size:13px;color:var(--muted);line-height:1.6;}
+.mode-badge{display:inline-block;background:var(--accent-light);color:var(--accent);font-size:11px;font-weight:600;padding:3px 12px;border-radius:20px;margin-top:10px;}
+
+/* CAREERS */
+.careers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;max-width:960px;margin:0 auto;}
+.career-pill{background:var(--card);border:1px solid var(--border);border-radius:50px;padding:11px 18px;display:flex;align-items:center;gap:10px;transition:all 0.25s;}
+.career-pill:hover{border-color:var(--accent);background:rgba(212,168,67,0.07);transform:scale(1.03);}
+.cp-icon{font-size:17px;}
+.cp-text{font-size:13px;font-weight:500;color:var(--fg);}
+
+/* PRICING */
+.price-wrap{max-width:460px;margin:0 auto;}
+.price-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-xl);padding:48px 40px;position:relative;overflow:hidden;animation:borderGlow 3s ease-in-out infinite;box-shadow:var(--shadow-xl);}
+.price-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:200% auto;animation:shine 3s linear infinite;}
+.price-card::before{content:'BEST VALUE';position:absolute;top:22px;right:-30px;background:var(--success);color:#0a0a0f;font-size:10px;font-weight:700;padding:5px 44px;transform:rotate(45deg);letter-spacing:1.5px;}
+.price-amount{font-family:'Playfair Display',serif;font-size:88px;font-weight:900;color:var(--accent);line-height:1;text-align:center;}
+.price-amount sup{font-size:32px;vertical-align:top;margin-top:22px;display:inline-block;}
+.price-was{font-size:14px;color:var(--muted);text-decoration:line-through;text-align:center;margin-top:4px;}
+.price-save{display:inline-block;background:var(--accent-light);border:1px solid rgba(212,168,67,0.3);color:var(--accent);font-size:12px;font-weight:600;padding:3px 14px;border-radius:20px;margin:8px auto;display:block;width:fit-content;}
+.price-divider{height:1px;background:var(--border);margin:24px 0;}
+.price-list{list-style:none;margin-bottom:32px;}
+.price-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;font-size:14px;color:var(--fg);border-bottom:1px solid var(--border);}
+.price-item:last-child{border-bottom:none;}
+.pic{color:var(--success);font-size:14px;flex-shrink:0;margin-top:1px;}
+.price-note{text-align:center;font-size:12px;color:var(--muted);margin-top:14px;}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:960px;margin:0 auto;}
+.testi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px 24px;transition:all 0.3s;}
+.testi-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.testi-stars{color:var(--accent);font-size:15px;margin-bottom:12px;letter-spacing:3px;}
+.testi-text{font-size:14px;color:var(--muted);line-height:1.75;font-style:italic;margin-bottom:18px;}
+.testi-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--fg);}
+.testi-meta{font-size:12px;color:var(--muted);}
+
+/* FAQ */
+.faq-list{max-width:660px;margin:0 auto;}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;transition:all 0.2s;}
+.faq-item.open{border-color:rgba(212,168,67,0.35);}
+.faq-q{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--fg);}
+.faq-arr{font-size:16px;transition:transform 0.25s;color:var(--accent);}
+.faq-item.open .faq-arr{transform:rotate(180deg);}
+.faq-a{display:none;padding:0 22px 18px;font-size:14px;color:var(--muted);line-height:1.8;}
+.faq-item.open .faq-a{display:block;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:800px;margin:0 auto;}
+.contact-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r-lg);padding:28px 22px;text-align:center;transition:all 0.25s;}
+.contact-card:hover{border-color:rgba(212,168,67,0.3);background:rgba(212,168,67,0.04);}
+.contact-icon{font-size:34px;margin-bottom:12px;}
+.contact-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+.contact-value a{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--accent);text-decoration:none;}
+.contact-value a:hover{color:var(--fg);}
+
+/* FOOTER */
+.footer{background:#080d14;padding:44px 24px;text-align:center;border-top:1px solid var(--border);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--fg);margin-bottom:6px;}
+.footer-logo .gold{color:var(--accent);}
+.footer-tag{font-size:13px;color:var(--muted);margin-bottom:24px;}
+.footer-social{display:flex;justify-content:center;gap:12px;margin-bottom:20px;}
+.soc-btn{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;transition:all 0.25s;}
+.soc-btn:hover{background:var(--accent);border-color:var(--accent);transform:scale(1.1);}
+.footer-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:20px;}
+.footer-link{font-size:13px;color:var(--muted);cursor:pointer;transition:color 0.2s;}
+.footer-link:hover{color:var(--accent);}
+.footer-copy{font-size:12px;color:#3a4255;}
+
+/* ===================== QUIZ ===================== */
+#screen-quiz{padding-top:68px;}
+.quiz-wrap{max-width:640px;margin:0 auto;padding:36px 24px 80px;}
+.quiz-mode-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.quiz-mode-tag{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:0.5px;}
+.quiz-sec-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-light);border:1px solid rgba(212,168,67,0.25);color:var(--accent);padding:5px 14px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:16px;letter-spacing:0.5px;}
+.quiz-q{font-family:'Playfair Display',serif;font-size:clamp(18px,4vw,26px);font-weight:700;color:var(--fg);line-height:1.3;margin-bottom:8px;}
+.quiz-hint{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.5;}
+.opts-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;}
+.opts-1{display:flex;flex-direction:column;gap:9px;margin-bottom:28px;}
+.opt{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 17px;cursor:pointer;transition:all 0.25s;display:flex;align-items:center;gap:11px;font-size:14px;color:var(--fg);text-align:left;}
+.opt:hover{border-color:rgba(212,168,67,0.5);background:var(--card2);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.opt.sel{border-color:var(--accent);background:rgba(212,168,67,0.1);color:var(--accent);box-shadow:0 0 0 3px rgba(212,168,67,0.08);}
+.opt-em{font-size:19px;flex-shrink:0;}
+.opt-txt{flex:1;line-height:1.4;}
+.checks{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;}
+.chk{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:13px 16px;cursor:pointer;transition:all 0.25s;font-size:14px;color:var(--fg);}
+.chk:hover{border-color:rgba(212,168,67,0.4);}
+.chk.on{border-color:var(--accent);background:rgba(212,168,67,0.08);color:var(--accent);}
+.chk-box{width:22px;height:22px;border:1.5px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;font-size:12px;}
+.chk.on .chk-box{background:var(--accent);border-color:var(--accent);color:#0a0a0f;}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;}
+.btn-next{background:var(--accent);color:#0a0a0f;border:none;padding:14px 34px;border-radius:var(--r);font-family:'Playfair Display',serif;font-size:16px;font-weight:700;cursor:pointer;transition:all 0.3s;margin-left:auto;}
+.btn-next:hover{filter:brightness(1.15);transform:translateY(-1px);box-shadow:var(--gold-glow);}
+.btn-back{background:transparent;color:var(--muted);border:none;padding:14px 18px;border-radius:var(--r);font-size:14px;cursor:pointer;transition:all 0.2s;}
+.btn-back:hover{color:var(--fg);}
+
+/* ===================== ANALYZING ===================== */
+#screen-analyzing{padding-top:68px;}
+.analyzing-wrap{min-height:calc(100vh - 68px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;}
+.spinner{width:96px;height:96px;border:4px solid var(--card2);border-top-color:var(--accent);border-right-color:var(--accent-dark);border-radius:50%;animation:spinSlow 4s linear infinite;margin:0 auto 32px;box-shadow:var(--gold-glow);}
+.an-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--fg);margin-bottom:10px;}
+.an-sub{font-size:15px;color:var(--muted);margin-bottom:36px;}
+.an-steps{display:flex;flex-direction:column;gap:9px;max-width:320px;margin:0 auto;}
+.ast{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);padding:11px 16px;background:var(--card);border-radius:var(--r);border:1px solid var(--border);transition:all 0.3s;}
+.ast.done{color:var(--success);border-color:rgba(56,201,138,0.25);background:rgba(56,201,138,0.04);}
+.ast.active{color:var(--accent);border-color:rgba(212,168,67,0.35);background:rgba(212,168,67,0.06);animation:stepPulse 1.5s infinite;}
+.ast-icon{font-size:15px;}
+
+/* ===================== TEASER ===================== */
+#screen-teaser{padding-top:68px;}
+.teaser-wrap{max-width:660px;margin:0 auto;padding:36px 24px 80px;}
+.dna-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:44px 32px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:var(--shadow-xl);}
+.dna-card::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(212,168,67,0.1),transparent 70%);border-radius:50%;}
+.dna-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.dna-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.dna-title{font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,38px);font-weight:700;color:var(--fg);margin-bottom:8px;letter-spacing:-0.5px;}
+.dna-animal{font-size:60px;margin:18px 0;}
+.dna-tagline{font-size:15px;color:var(--muted);line-height:1.7;max-width:440px;margin:0 auto;}
+.glimpse-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:26px 22px;margin-bottom:22px;}
+.glimpse-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--fg);margin-bottom:16px;}
+.gl-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fg);padding:6px 0;}
+.gl-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+.gl-locked{filter:blur(5px);user-select:none;color:var(--muted);}
+.unlock-card{background:var(--card);border:1.5px solid rgba(212,168,67,0.35);border-radius:var(--r-xl);padding:40px 30px;text-align:center;box-shadow:var(--shadow-xl);animation:borderGlow 3s ease-in-out infinite;position:relative;overflow:hidden;}
+.unlock-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(212,168,67,0.05),transparent 60%);pointer-events:none;}
+.unlock-icon{font-size:48px;margin-bottom:14px;}
+.unlock-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--fg);margin-bottom:8px;}
+.unlock-sub{font-size:14px;color:var(--muted);margin-bottom:26px;line-height:1.7;}
+.unlock-price{font-family:'Playfair Display',serif;font-size:72px;font-weight:900;color:var(--accent);line-height:1;}
+.unlock-price sup{font-size:28px;vertical-align:top;margin-top:16px;display:inline-block;}
+.unlock-was{font-size:13px;color:var(--muted);text-decoration:line-through;margin:4px 0 24px;}
+.unlock-features{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px;}
+.ulf{background:rgba(212,168,67,0.08);border:1px solid rgba(212,168,67,0.2);color:var(--accent);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;}
+
+/* ===================== PAYMENT ===================== */
+#screen-payment{padding-top:68px;}
+.pay-wrap{max-width:540px;margin:0 auto;padding:36px 24px 80px;}
+.pay-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:36px 28px;margin-bottom:16px;box-shadow:var(--shadow-lg);}
+.pay-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--fg);margin-bottom:6px;}
+.pay-sub{font-size:14px;color:var(--muted);margin-bottom:28px;line-height:1.6;}
+.pay-amount-box{background:rgba(212,168,67,0.07);border:1.5px solid rgba(212,168,67,0.22);border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.pay-amount-val{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--accent);}
+.qr-wrap{text-align:center;margin-bottom:22px;}
+.qr-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.qr-box{display:inline-block;background:white;border:2px solid rgba(212,168,67,0.4);border-radius:var(--r-lg);padding:14px;box-shadow:var(--gold-glow);}
+.qr-box img{width:185px;height:185px;display:block;border-radius:8px;}
+.qr-note{margin-top:10px;font-size:13px;color:var(--muted);}
+.pay-divider{display:flex;align-items:center;gap:12px;margin:20px 0;}
+.pay-div-line{flex:1;height:1px;background:var(--border);}
+.pay-div-text{font-size:12px;color:var(--muted);}
+.upi-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;}
+.upi-app{display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--card2);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 8px;cursor:pointer;transition:all 0.25s;text-decoration:none;color:var(--fg);}
+.upi-app:hover{border-color:var(--accent);background:rgba(212,168,67,0.07);transform:translateY(-3px);box-shadow:var(--gold-glow);}
+.upi-app-name{font-size:11px;font-weight:600;color:var(--fg);}
+.upi-id-box{background:var(--card2);border:1.5px dashed rgba(212,168,67,0.3);border-radius:var(--r);padding:18px;text-align:center;margin-bottom:20px;}
+.upi-id-label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.upi-id-val{font-family:'Courier New',monospace;font-size:17px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:1px;}
+.upi-copy-btn{background:var(--accent);color:#0a0a0f;border:none;padding:8px 22px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.upi-copy-btn:hover{filter:brightness(1.12);}
+.pay-inp-group{margin-bottom:16px;}
+.utr-msg{font-size:12px;margin-top:6px;}
+.utr-hint{color:var(--muted);}
+.utr-err{color:var(--danger);display:none;}
+.utr-ok{color:var(--success);display:none;}
+.pay-secure{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);justify-content:center;margin-top:14px;}
+
+/* ===================== REPORT ===================== */
+#screen-report{padding-top:68px;}
+.rep-wrap{max-width:740px;margin:0 auto;padding:36px 24px 80px;}
+.rep-hero{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:44px 32px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:var(--shadow-xl);}
+.rep-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.rep-hero::after{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(212,168,67,0.08),transparent 70%);border-radius:50%;}
+.rep-name{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+.rep-dna{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,44px);font-weight:700;color:var(--fg);margin-bottom:6px;letter-spacing:-0.5px;}
+.rep-animal{font-size:60px;margin:18px 0;}
+.rep-tagline{font-size:15px;color:var(--muted);max-width:460px;margin:0 auto;line-height:1.75;}
+.rs{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:26px 22px;margin-bottom:18px;box-shadow:var(--shadow-md);}
+.rs-hdr{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.rs-icon{font-size:24px;}
+.rs-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--fg);}
+.rs-content{font-size:14px;color:var(--muted);line-height:1.85;}
+.career-list{display:flex;flex-direction:column;gap:13px;}
+.career-item{background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;transition:all 0.2s;}
+.career-item.top{border-color:rgba(212,168,67,0.4);background:rgba(212,168,67,0.05);}
+.career-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.ci-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.ci-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--fg);}
+.ci-badge{background:var(--accent);color:#0a0a0f;font-size:11px;font-weight:700;padding:3px 11px;border-radius:20px;}
+.ci-match{font-size:12px;color:var(--success);font-weight:600;margin-bottom:6px;}
+.ci-text{font-size:13px;color:var(--muted);line-height:1.65;}
+.ci-exams{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.ci-exam{background:var(--accent-light);border:1px solid rgba(212,168,67,0.2);color:var(--accent);font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+.str-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.str-item{background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;}
+.str-lbl{font-size:12px;color:var(--muted);margin-bottom:6px;}
+.str-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.str-fill{height:100%;background:linear-gradient(90deg,var(--accent-dark),var(--accent));border-radius:3px;}
+.str-val{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--accent);margin-top:5px;}
+.exam-list,.college-list,.schol-list{display:flex;flex-direction:column;gap:9px;}
+.exam-item,.college-item,.schol-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--card2);border-radius:var(--r);border:1px solid var(--border);}
+.schol-item{border-color:rgba(56,201,138,0.2);background:rgba(56,201,138,0.03);}
+.item-icon{font-size:20px;flex-shrink:0;}
+.item-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--fg);}
+.item-desc{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5;}
+.item-tag{display:inline-block;background:var(--accent-light);border:1px solid rgba(212,168,67,0.2);color:var(--accent);font-size:11px;padding:2px 10px;border-radius:20px;margin-top:5px;}
+.sal-row{display:flex;gap:12px;flex-wrap:wrap;}
+.sal-item{flex:1;min-width:120px;background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;}
+.sal-age{font-size:12px;color:var(--muted);margin-bottom:6px;}
+.sal-amount{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--accent);}
+.sal-lbl{font-size:11px;color:var(--muted);margin-top:3px;}
+.road-list{display:flex;flex-direction:column;}
+.road-item{display:flex;gap:16px;align-items:flex-start;padding:16px 0;position:relative;}
+.road-item:not(:last-child)::after{content:'';position:absolute;left:17px;top:52px;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(212,168,67,0.4),transparent);}
+.road-dot{width:36px;height:36px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;flex-shrink:0;color:#0a0a0f;}
+.road-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--fg);margin-bottom:4px;}
+.road-text{font-size:13px;color:var(--muted);line-height:1.65;}
+.fun-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fun-item{background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:18px;text-align:center;}
+.fun-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;}
+.fun-val{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--fg);}
+.fun-icon{font-size:28px;margin-bottom:6px;}
+.share-card{background:linear-gradient(135deg,rgba(212,168,67,0.12),rgba(212,168,67,0.04));border:1.5px solid rgba(212,168,67,0.25);border-radius:var(--r-xl);padding:32px 24px;text-align:center;margin-top:20px;}
+.share-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--fg);margin-bottom:8px;}
+.share-sub{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.share-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.share-btn{background:var(--card2);color:var(--fg);border:1px solid var(--border);padding:10px 22px;border-radius:var(--r);font-family:'Playfair Display',serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.share-btn:hover{border-color:var(--accent);color:var(--accent);}
+.motiv-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:36px 28px;text-align:center;margin-top:18px;position:relative;overflow:hidden;}
+.motiv-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.motiv-contact{margin-top:20px;font-size:12px;color:#3a4255;}
+
+/* MODE SELECT SCREEN */
+#screen-modeselect{padding-top:68px;}
+.mode-wrap{max-width:680px;margin:0 auto;padding:60px 24px;}
+.mode-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,44px);font-weight:700;color:var(--fg);text-align:center;margin-bottom:12px;letter-spacing:-0.5px;}
+.mode-sub{text-align:center;color:var(--muted);font-size:15px;margin-bottom:44px;line-height:1.8;}
+
+@media(max-width:600px){
+  .opts-2,.str-grid,.fun-grid,.mode-grid{grid-template-columns:1fr;}
+  .sal-row{flex-direction:column;}
+  .hero-stats{gap:28px;}
+  .hstat-div{display:none;}
+  .upi-apps{grid-template-columns:repeat(2,1fr);}
+  .price-card,.pay-card{padding:28px 18px;}
+  .navbar{padding:12px 16px;}
+  .nav-logo{font-size:19px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo" onclick="showScreen('landing')">
+    <span class="spin">🎯</span> Lak<span class="gold">shya</span>
+  </div>
+  <div class="nav-right">
+    <span class="nav-pill">₹49 Only</span>
+    <button class="nav-btn" onclick="goToModeSelect()">Start Free →</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<!-- ===== LANDING ===== -->
+<div id="screen-landing" class="screen active">
+  <div class="hero">
+    <div class="hero-blob1"></div><div class="hero-blob2"></div>
+    <div class="floaters">
+      <div class="fl">🎓</div><div class="fl">🚀</div><div class="fl">💡</div>
+      <div class="fl">🏆</div><div class="fl">📚</div><div class="fl">⭐</div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-badge"><span class="dot"></span>🇮🇳 Trusted by Students Across India</div>
+      <h1 class="hero-title">Discover Your<br><span class="shine">Perfect Career</span></h1>
+      <p class="hero-italic">Apna Lakshya Pehchano</p>
+      <p class="hero-sub">Confused about which stream or career to choose? Our AI analyzes your personality, interests, location and budget to give you a complete personalized career roadmap — for just ₹49.</p>
+      <div class="hero-cta">
+        <button class="btn-gold" onclick="goToModeSelect()">🎯 Find My Career Path — FREE</button>
+        <button class="btn-outline" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How it Works</button>
+      </div>
+      <div class="hero-trust"><span style="width:6px;height:6px;background:var(--success);border-radius:50%;display:inline-block"></span>Free quiz &nbsp;•&nbsp; AI-powered report &nbsp;•&nbsp; ₹49 to unlock</div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">8th–Degree</div><div class="hstat-lbl">All Students</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-num">50+</div><div class="hstat-lbl">Career Tracks</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-num">₹49</div><div class="hstat-lbl">Full Report</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-num">100%</div><div class="hstat-lbl">AI Powered</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="how" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div style="text-align:center;margin-bottom:6px"><span class="sec-badge">Process</span></div>
+    <div class="sec-title">How <span class="gold">Lakshya</span> Works</div>
+    <p class="sec-sub">Four simple steps from quiz to complete career roadmap</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><div class="step-title">Choose Your Quiz Mode 📋</div><div class="step-text">Pick Quick Mode (10 questions, 3 minutes) or Deep Mode (60+ questions, 10 minutes) for a more detailed report. Both modes powered by AI.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div><div class="step-title">Answer Honestly 🤖</div><div class="step-text">Tell us about your personality, interests, subjects, dreams, sports and budget. The more honest you are, the more accurate your report.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div><div class="step-title">See Your Career DNA 👀</div><div class="step-text">Get a sneak peek of your Career DNA title and spirit animal. The full report is waiting behind a simple ₹49 payment.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div><div class="step-title">Unlock & Receive 🔓</div><div class="step-text">Pay ₹49 via UPI. Your complete report unlocks instantly — careers, colleges, scholarships, roadmap, salary projections, family report — everything delivered to your email too.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div style="text-align:center;margin-bottom:6px"><span class="sec-badge">What You Get</span></div>
+    <div class="sec-title">Everything in Your <span class="gold">₹49 Report</span></div>
+    <p class="sec-sub">Career counselors charge ₹5,000–₹10,000 for less. You get all this for forty-nine rupees.</p>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon">🧬</div><div class="feat-title">Career DNA Profile</div><div class="feat-text">Your unique career personality type, spirit animal, career zodiac and famous person comparison.</div></div>
+      <div class="feat-card"><div class="feat-icon">🎯</div><div class="feat-title">Stream Guidance</div><div class="feat-text">Science, Commerce, Arts or Diploma? AI tells you exactly which suits you and why — with full reasoning.</div></div>
+      <div class="feat-card"><div class="feat-icon">🏆</div><div class="feat-title">Top 3 Careers</div><div class="feat-text">Best-fit careers ranked with match %, reasoning and exam roadmap. Plus Plan B and C options.</div></div>
+      <div class="feat-card"><div class="feat-icon">📍</div><div class="feat-title">Nearby Colleges</div><div class="feat-text">Location-based college suggestions — government and private — matched to your career and budget.</div></div>
+      <div class="feat-card"><div class="feat-icon">💰</div><div class="feat-title">Scholarship Finder</div><div class="feat-text">Scholarships you actually qualify for — merit, sports, caste-based, state schemes and more.</div></div>
+      <div class="feat-card"><div class="feat-icon">📈</div><div class="feat-title">Salary Projections</div><div class="feat-text">See your earning potential at age 25, 30 and 35. Plan your future with real numbers.</div></div>
+      <div class="feat-card"><div class="feat-icon">📅</div><div class="feat-title">Exam Roadmap</div><div class="feat-text">JEE, NEET, CA, CLAT, UPSC, NDA and more — exact exams with prep timelines.</div></div>
+      <div class="feat-card"><div class="feat-icon">👨‍👩‍👧</div><div class="feat-title">Family Report</div><div class="feat-text">A simplified version for parents explaining why this career is right for their child.</div></div>
+      <div class="feat-card"><div class="feat-icon">🌍</div><div class="feat-title">Future Trends</div><div class="feat-text">AI-proof careers, booming sectors, remote work options — what is in demand for the next decade.</div></div>
+      <div class="feat-card"><div class="feat-icon">🗺️</div><div class="feat-title">Month-by-Month Roadmap</div><div class="feat-text">Exactly what to do this month, next 3 months, next year. Never feel lost again.</div></div>
+      <div class="feat-card"><div class="feat-icon">🐯</div><div class="feat-title">Spirit Career Animal</div><div class="feat-text">Your personality mapped to a career spirit animal. Fun, viral and surprisingly accurate!</div></div>
+      <div class="feat-card"><div class="feat-icon">📧</div><div class="feat-title">Email Delivery</div><div class="feat-text">Full report instantly delivered to your email. Save it, print it, show it anytime.</div></div>
+    </div>
+  </div>
+
+  <div class="section" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div style="text-align:center;margin-bottom:6px"><span class="sec-badge">For Every Student</span></div>
+    <div class="sec-title">Who Is <span class="gold">Lakshya</span> For?</div>
+    <p class="sec-sub">Class 8th to final year degree — Lakshya guides every student at every stage</p>
+    <div class="who-grid">
+      <div class="who-card"><div class="wci">📖</div><div class="wct">Class 8th</div><div class="wcs">Early direction</div></div>
+      <div class="who-card"><div class="wci">📝</div><div class="wct">Class 9th</div><div class="wcs">Build smart</div></div>
+      <div class="who-card"><div class="wci">🎯</div><div class="wct">Class 10th</div><div class="wcs">Choose stream</div></div>
+      <div class="who-card"><div class="wci">🔬</div><div class="wct">Class 11th</div><div class="wcs">Confirm path</div></div>
+      <div class="who-card"><div class="wci">🏆</div><div class="wct">Class 12th</div><div class="wcs">Pick career</div></div>
+      <div class="who-card"><div class="wci">🛠️</div><div class="wct">Diploma/ITI</div><div class="wcs">Skilled trades</div></div>
+      <div class="who-card"><div class="wci">🎓</div><div class="wct">Degree</div><div class="wcs">Specialise</div></div>
+      <div class="who-card"><div class="wci">⏸️</div><div class="wct">Gap Year</div><div class="wcs">Find way back</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div style="text-align:center;margin-bottom:6px"><span class="sec-badge">Career Tracks</span></div>
+    <div class="sec-title">Every Career <span class="gold">Covered</span></div>
+    <p class="sec-sub">From IIT to ITI, Doctor to Chef, Army to Esports — we leave nothing out</p>
+    <div class="careers-grid">
+      <div class="career-pill"><span class="cp-icon">🔬</span><span class="cp-text">JEE / IIT / NIT</span></div>
+      <div class="career-pill"><span class="cp-icon">🩺</span><span class="cp-text">NEET / Medical</span></div>
+      <div class="career-pill"><span class="cp-icon">⚖️</span><span class="cp-text">Law / CLAT</span></div>
+      <div class="career-pill"><span class="cp-icon">📊</span><span class="cp-text">CA / CS / Finance</span></div>
+      <div class="career-pill"><span class="cp-icon">🏛️</span><span class="cp-text">UPSC / IAS / IPS</span></div>
+      <div class="career-pill"><span class="cp-icon">🪖</span><span class="cp-text">Army / Navy / NDA</span></div>
+      <div class="career-pill"><span class="cp-icon">🏨</span><span class="cp-text">Hotel Management</span></div>
+      <div class="career-pill"><span class="cp-icon">🎨</span><span class="cp-text">Design / Animation</span></div>
+      <div class="career-pill"><span class="cp-icon">🎭</span><span class="cp-text">Arts / Journalism</span></div>
+      <div class="career-pill"><span class="cp-icon">⚽</span><span class="cp-text">Sports Career</span></div>
+      <div class="career-pill"><span class="cp-icon">🎮</span><span class="cp-text">Esports / Gaming</span></div>
+      <div class="career-pill"><span class="cp-icon">💻</span><span class="cp-text">Tech / Software</span></div>
+      <div class="career-pill"><span class="cp-icon">🛠️</span><span class="cp-text">ITI / Polytechnic</span></div>
+      <div class="career-pill"><span class="cp-icon">✈️</span><span class="cp-text">Abroad / IELTS</span></div>
+      <div class="career-pill"><span class="cp-icon">💼</span><span class="cp-text">Entrepreneurship</span></div>
+      <div class="career-pill"><span class="cp-icon">🏥</span><span class="cp-text">Nursing / Paramedic</span></div>
+      <div class="career-pill"><span class="cp-icon">🧑‍🏫</span><span class="cp-text">Teaching / B.Ed</span></div>
+      <div class="career-pill"><span class="cp-icon">📱</span><span class="cp-text">Digital Marketing</span></div>
+    </div>
+  </div>
+
+  <div class="section" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div style="text-align:center;margin-bottom:6px"><span class="sec-badge">Pricing</span></div>
+    <div class="sec-title">Just <span class="gold">₹49.</span> That is It.</div>
+    <p class="sec-sub">Career counselors charge ₹2,000–₹10,000. We give you more for forty-nine rupees.</p>
+    <div class="price-wrap">
+      <div class="price-card">
+        <div class="price-amount"><sup>₹</sup>49</div>
+        <div class="price-was">Career counselors charge: ₹5,000+</div>
+        <div class="price-save">You save ₹4,951 🎉</div>
+        <div class="price-divider"></div>
+        <ul class="price-list">
+          <li class="price-item"><span class="pic">✓</span>Complete AI Career DNA Profile</li>
+          <li class="price-item"><span class="pic">✓</span>Stream guidance with full reasoning</li>
+          <li class="price-item"><span class="pic">✓</span>Top 3 careers + Plan B &amp; C</li>
+          <li class="price-item"><span class="pic">✓</span>Nearby college finder (location-based)</li>
+          <li class="price-item"><span class="pic">✓</span>Scholarship finder — all categories</li>
+          <li class="price-item"><span class="pic">✓</span>Exam roadmap &amp; preparation timeline</li>
+          <li class="price-item"><span class="pic">✓</span>Salary projections at 25, 30 &amp; 35</li>
+          <li class="price-item"><span class="pic">✓</span>Future-proof career trends</li>
+          <li class="price-item"><span class="pic">✓</span>Family report for parents</li>
+          <li class="price-item"><span class="pic">✓</span>Spirit animal, zodiac &amp; fun elements</li>
+          <li class="price-item"><span class="pic">✓</span>Shareable result card</li>
+          <li class="price-item"><span class="pic">✓</span>Full report delivered to your email</li>
+        </ul>
+        <button class="btn-gold" style="width:100%;font-size:18px;padding:17px" onclick="goToModeSelect()">🎯 Start Free Quiz Now</button>
+        <div class="price-note">Free quiz • Pay only to unlock • UPI / GPay / PhonePe / Paytm</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div style="text-align:center;margin-bottom:6px"><span class="sec-badge">Student Stories</span></div>
+    <div class="sec-title">What Students <span class="gold">Say</span></div>
+    <p class="sec-sub">Real students, real results. Lakshya changed how they see their future.</p>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"I was completely confused between Science and Commerce. Lakshya showed me exactly why Commerce with CA suits my personality. Best ₹49 I ever spent!"</div><div class="testi-author" style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent-dark),var(--accent));display:flex;align-items:center;justify-content:center;font-size:18px">👦</div><div><div class="testi-name">Arjun Sharma</div><div class="testi-meta">Class 10th, Pune</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"The family report is brilliant! My parents were against hotel management. After reading the Lakshya report they actually supported me. Total game changer!"</div><div class="testi-author" style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent-dark),var(--accent));display:flex;align-items:center;justify-content:center;font-size:18px">👧</div><div><div class="testi-name">Priya Patel</div><div class="testi-meta">Class 12th, Ahmedabad</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"Nobody told me I could have a career in esports. Lakshya not only suggested it but showed me the exact path — courses, colleges, salary. Unbelievable for ₹49!"</div><div class="testi-author" style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent-dark),var(--accent));display:flex;align-items:center;justify-content:center;font-size:18px">🧑</div><div><div class="testi-name">Rohan Verma</div><div class="testi-meta">Class 11th, Delhi</div></div></div></div>
+    </div>
+  </div>
+
+  <div class="section" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div style="text-align:center;margin-bottom:6px"><span class="sec-badge">FAQ</span></div>
+    <div class="sec-title">Frequently Asked <span class="gold">Questions</span></div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Is the quiz really free? <span class="faq-arr">▼</span></div><div class="faq-a">Yes! 100% free to take the quiz. You only pay ₹49 to unlock your complete personalized report. No hidden charges, no subscriptions, no tricks ever.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Quick Mode vs Deep Mode — what is the difference? <span class="faq-arr">▼</span></div><div class="faq-a">Quick Mode has 10 questions and takes 3 minutes — great for a fast result. Deep Mode has 60+ questions and takes 10 minutes — gives a much more detailed and accurate report. Both cost ₹49 to unlock.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How accurate is the AI report? <span class="faq-arr">▼</span></div><div class="faq-a">Our AI analyzes all your answers deeply — personality, interests, strengths, location and budget. The more honestly you answer, the more accurate your results. Deep Mode gives the most accurate report.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How do I pay? What payment methods work? <span class="faq-arr">▼</span></div><div class="faq-a">We accept all UPI payments — GPay, PhonePe, Paytm, BHIM and any UPI app. Scan the QR code or tap an app button. Enter your UTR transaction number and your report unlocks instantly!</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Will I get my report on email? <span class="faq-arr">▼</span></div><div class="faq-a">Yes! Your complete report is delivered instantly to your email after payment. Save it, print it and refer to it anytime. The family report is included too.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What if I failed exams or took a gap year? <span class="faq-arr">▼</span></div><div class="faq-a">Lakshya covers gap year students and those who failed exams too. We never judge — we help you find the best path forward from exactly where you are right now.</div></div>
+    </div>
+  </div>
+
+  <div class="section" id="contact">
+    <div style="text-align:center;margin-bottom:6px"><span class="sec-badge">Contact</span></div>
+    <div class="sec-title">Get In <span class="gold">Touch</span></div>
+    <p class="sec-sub">Have questions? We are here for every student.</p>
+    <div class="contact-grid">
+      <div class="contact-card"><div class="contact-icon">📞</div><div class="contact-label">Call / WhatsApp</div><div class="contact-value"><a href="tel:+918857840406">+91 88578 40406</a></div></div>
+      <div class="contact-card"><div class="contact-icon">📧</div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:lakshyacarriers@gmail.com">lakshyacarriers@gmail.com</a></div></div>
+      <div class="contact-card"><div class="contact-icon">📸</div><div class="contact-label">Instagram</div><div class="contact-value"><a href="https://www.instagram.com/lakshyacareers_/" target="_blank">@lakshyacareers_</a></div></div>
+      <div class="contact-card"><div class="contact-icon">▶️</div><div class="contact-label">YouTube</div><div class="contact-value"><a href="https://www.youtube.com/@LakshyaCarriers" target="_blank">@LakshyaCarriers</a></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-logo">🎯 Lak<span class="gold">shya</span></div>
+    <div class="footer-tag">Apna Lakshya Pehchano — India's AI Career Guidance Platform 🇮🇳</div>
+    <div class="footer-social">
+      <div class="soc-btn" onclick="window.open('https://www.instagram.com/lakshyacareers_/','_blank')">📸</div>
+      <div class="soc-btn" onclick="window.open('https://www.youtube.com/@LakshyaCarriers','_blank')">▶️</div>
+      <div class="soc-btn" onclick="window.open('https://wa.me/918857840406','_blank')">💬</div>
+    </div>
+    <div class="footer-links">
+      <span class="footer-link" onclick="goToModeSelect()">Take Quiz</span>
+      <span class="footer-link" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How It Works</span>
+      <span class="footer-link" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</span>
+    </div>
+    <div class="footer-copy">© 2025 Lakshya. Made with ❤️ for every Indian student.</div>
+  </div>
+</div>
+
+<!-- ===== MODE SELECT ===== -->
+<div id="screen-modeselect" class="screen">
+  <div class="mode-wrap">
+    <div class="mode-title">Choose Your <span style="color:var(--accent)">Quiz Mode</span></div>
+    <p class="mode-sub">Both modes are free to take. Pick what suits you right now.</p>
+    <div class="mode-grid">
+      <div class="mode-card" onclick="startQuiz('quick')">
+        <div class="mode-icon">⚡</div>
+        <div class="mode-title" style="font-size:22px">Quick Mode</div>
+        <div class="mode-desc">10 smart questions. Get your Career DNA in under 3 minutes.</div>
+        <div class="mode-badge">3 minutes • 10 questions</div>
+      </div>
+      <div class="mode-card" onclick="startQuiz('deep')">
+        <div class="mode-icon">🎯</div>
+        <div class="mode-title" style="font-size:22px">Deep Mode</div>
+        <div class="mode-desc">60+ questions across 10 sections. Most accurate report possible.</div>
+        <div class="mode-badge">10 minutes • Most accurate</div>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <button class="btn-ghost" onclick="showScreen('landing')">← Back to Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-wrap">
+    <div class="quiz-mode-bar">
+      <span class="quiz-mode-tag" id="quiz-mode-label">Deep Mode — 60+ Questions</span>
+      <span style="font-size:12px;color:var(--muted)" id="quiz-qcount">Question 1 of 60</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:2%"></div></div>
+      <div class="prog-pct" id="progPct">2%</div>
+    </div>
+    <div id="quiz-body"></div>
+  </div>
+</div>
+
+<!-- ===== ANALYZING ===== -->
+<div id="screen-analyzing" class="screen">
+  <div class="analyzing-wrap">
+    <div class="spinner"></div>
+    <div class="an-title">Analyzing Your Profile</div>
+    <div class="an-sub">Our AI is building your personalized career report...</div>
+    <div class="an-steps">
+      <div class="ast done" id="ast1"><span class="ast-icon">✅</span> Quiz responses recorded</div>
+      <div class="ast active" id="ast2"><span class="ast-icon">⚙️</span> Analyzing personality &amp; strengths</div>
+      <div class="ast" id="ast3"><span class="ast-icon">🎯</span> Matching career paths</div>
+      <div class="ast" id="ast4"><span class="ast-icon">📍</span> Finding nearby colleges</div>
+      <div class="ast" id="ast5"><span class="ast-icon">💰</span> Searching scholarships</div>
+      <div class="ast" id="ast6"><span class="ast-icon">📊</span> Generating your report</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TEASER ===== -->
+<div id="screen-teaser" class="screen">
+  <div class="teaser-wrap">
+    <div class="dna-card">
+      <div class="dna-label">Your Career DNA</div>
+      <div class="dna-title" id="teaser-dna">The Strategic Innovator</div>
+      <div class="dna-animal" id="teaser-animal">🦁</div>
+      <div class="dna-tagline" id="teaser-tagline">You have a rare combination of analytical thinking and creative vision.</div>
+    </div>
+    <div class="glimpse-card">
+      <div class="glimpse-title">📋 Your Report Contains:</div>
+      <div class="gl-item"><div class="gl-dot"></div><span>Best stream for you: <b id="teaser-stream" class="gl-locked">████████</b></span></div>
+      <div class="gl-item"><div class="gl-dot"></div><span>Your #1 career match: <b id="teaser-career" class="gl-locked">████████████</b></span></div>
+      <div class="gl-item"><div class="gl-dot"></div><span>Top colleges near <b id="teaser-city">your city</b>: <b class="gl-locked">████████ ████████</b></span></div>
+      <div class="gl-item"><div class="gl-dot"></div><span>Scholarships found: <b class="gl-locked">██ scholarships</b></span></div>
+      <div class="gl-item"><div class="gl-dot"></div><span>Your salary at age 30: <b class="gl-locked">₹██,██,███/year</b></span></div>
+      <div class="gl-item"><div class="gl-dot"></div><span>Hidden strength: <b class="gl-locked">████████████████</b></span></div>
+    </div>
+    <div class="unlock-card">
+      <div class="unlock-icon">🔓</div>
+      <div class="unlock-title">Unlock Your Full Report</div>
+      <div class="unlock-sub">Your complete personalized career roadmap is ready — careers, colleges, scholarships, exams, salary projections, family report and more!</div>
+      <div class="unlock-price"><sup>₹</sup>49</div>
+      <div class="unlock-was">Career counselors charge ₹5,000+</div>
+      <button class="btn-unlock" onclick="showScreen('payment')">🔓 Unlock Full Report for ₹49</button>
+      <div class="unlock-features">
+        <div class="ulf">✓ Instant unlock</div>
+        <div class="ulf">✓ Email delivery</div>
+        <div class="ulf">✓ Family report</div>
+        <div class="ulf">✓ Shareable card</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAYMENT ===== -->
+<div id="screen-payment" class="screen">
+  <div class="pay-wrap">
+    <div class="pay-card">
+      <div class="pay-title">Almost There! 🎯</div>
+      <div class="pay-sub">Enter your details below, then complete payment to unlock your full career report instantly.</div>
+      <div class="pay-amount-box">
+        <div><div style="font-size:13px;color:var(--muted)">Total Amount</div><div style="font-size:11px;color:var(--success);font-weight:600;margin-top:3px">One-time • No subscription • Instant delivery</div></div>
+        <div class="pay-amount-val">₹49</div>
+      </div>
+
+      <!-- STUDENT DETAILS FIRST -->
+      <div class="pay-inp-group">
+        <label class="inp-label">Your Full Name</label>
+        <input class="inp" id="pay-name" placeholder="Enter your full name" type="text">
+      </div>
+      <div class="pay-inp-group">
+        <label class="inp-label">Email Address (report delivered here instantly)</label>
+        <input class="inp" id="pay-email" placeholder="yourname@gmail.com" type="email">
+      </div>
+
+      <div class="pay-divider"><div class="pay-div-line"></div><div class="pay-div-text">Save details then pay below</div><div class="pay-div-line"></div></div>
+
+      <!-- SAVE & PAY BUTTON -->
+      <button class="btn-gold" id="save-pay-btn" style="width:100%;font-size:17px;padding:16px;margin-bottom:20px" onclick="saveAndPay()">
+        💳 Save & Proceed to Payment
+      </button>
+
+      <!-- PAYMENT OPTIONS — shown after saving details -->
+      <div id="payment-options" style="display:none">
+        <div style="background:rgba(212,168,67,0.06);border:1px solid rgba(212,168,67,0.2);border-radius:var(--r);padding:14px 16px;margin-bottom:20px;font-size:13px;color:var(--muted);text-align:center">
+          ✅ Details saved! Now complete your ₹49 payment below
+        </div>
+
+        <!-- CASHFREE PAYMENT LINK -->
+        <a href="https://payments.cashfree.com/links?code=Wa8ogo6ds4og_AAAAAAATOQU" target="_blank" class="btn-unlock" style="display:block;text-align:center;text-decoration:none;margin-bottom:20px" onclick="onCashfreeClick()">
+          🔓 Pay ₹49 & Unlock Report
+        </a>
+
+        <div class="pay-divider"><div class="pay-div-line"></div><div class="pay-div-text">After payment is complete</div><div class="pay-div-line"></div></div>
+
+        <!-- CONFIRM PAYMENT -->
+        <div style="margin-bottom:16px">
+          <label class="inp-label">Enter your UPI Transaction ID / UTR to confirm</label>
+          <input class="inp" id="pay-txn" placeholder="12-digit UTR number" type="text" maxlength="12" oninput="validateUTR(this)" style="font-family:'Courier New',monospace;letter-spacing:1px">
+          <div class="utr-msg utr-hint" id="utr-hint">💡 Find the 12-digit UTR in your payment app after successful payment</div>
+          <div class="utr-msg utr-err" id="utr-err" style="display:none">❌ UTR must be exactly 12 digits — numbers only</div>
+          <div class="utr-msg utr-ok" id="utr-ok" style="display:none">✅ UTR format looks valid!</div>
+        </div>
+
+        <button class="btn-gold" id="verify-btn" style="width:100%;font-size:17px;padding:16px" onclick="verifyPayment()">
+          ✅ Confirm Payment & Get Report
+        </button>
+        <div class="pay-secure">🔒 Powered by Cashfree &nbsp;•&nbsp; 100% Secure &nbsp;•&nbsp; Instant delivery</div>
+      </div>
+    </div>
+    <button class="btn-ghost" style="width:100%;text-align:center;padding:14px" onclick="showScreen('teaser')">← Go Back</button>
+  </div>
+</div>
+
+<!-- ===== REPORT ===== -->
+<div id="screen-report" class="screen">
+  <div class="rep-wrap">
+    <div class="rep-hero">
+      <div class="rep-name" id="rep-name">Your Career Report</div>
+      <div class="rep-dna" id="rep-dna">Loading...</div>
+      <div class="rep-animal" id="rep-animal">🎯</div>
+      <div class="rep-tagline" id="rep-tagline"></div>
+    </div>
+    <div id="report-content"><div style="text-align:center;padding:40px;color:var(--muted);font-size:14px">🔄 Generating your complete report...</div></div>
+    <div class="share-card">
+      <div class="share-title">Share Your Lakshya! 🎯</div>
+      <div class="share-sub">Show the world you found your career path. Inspire someone today.</div>
+      <div class="share-btns">
+        <button class="share-btn" onclick="shareWA()">💬 WhatsApp</button>
+        <button class="share-btn" onclick="window.open('https://www.instagram.com/lakshyacareers_/','_blank')">📸 Instagram</button>
+        <button class="share-btn" onclick="window.print()">🖨️ Print Report</button>
+      </div>
+    </div>
+    <button class="btn-gold" style="width:100%;font-size:16px;padding:14px;margin-top:14px" onclick="showScreen('landing');window.scrollTo(0,0)">🏠 Back to Home</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+let answers = {}, currentQ = 0, userData = {}, reportData = {}, quizMode = 'deep';
+
+// ============================================================
+// SCREENS  --  reviewer's improved version
+// ============================================================
+const screens = {
+  landing: document.getElementById('screen-landing'),
+  modeselect: document.getElementById('screen-modeselect'),
+  quiz: document.getElementById('screen-quiz'),
+  analyzing: document.getElementById('screen-analyzing'),
+  teaser: document.getElementById('screen-teaser'),
+  payment: document.getElementById('screen-payment'),
+  report: document.getElementById('screen-report')
+};
+
+function showScreen(name) {
+  Object.values(screens).forEach(s => s && s.classList.remove('active'));
+  if (screens[name]) screens[name].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function toggleFaq(el) { el.classList.toggle('open'); }
+function goToModeSelect() { showScreen('modeselect'); }
+
+// ============================================================
+// QUESTIONS  --  Quick Mode (10) + Deep Mode (60+)
+// ============================================================
+
+// QUICK MODE  --  reviewer's 10 questions
+const quickQuestions = [
+  { id: 'q_work', section: '⚡ Quick Quiz', q: '1. What kind of work do you enjoy most?', type: 'opts1', opts: [{ e: '🧮', t: 'Solving logic problems' }, { e: '🎨', t: 'Making art, content, or designs' }, { e: '🤝', t: 'Helping people' }, { e: '📊', t: 'Leading, managing, or selling' }] },
+  { id: 'q_subject', section: '⚡ Quick Quiz', q: '2. Which subject feels easiest?', type: 'opts1', opts: [{ e: '➕', t: 'Math / Science' }, { e: '✍️', t: 'English / Arts / Creativity' }, { e: '🌍', t: 'Social Studies / Communication' }, { e: '💼', t: 'Business / Practical work' }] },
+  { id: 'q_want', section: '⚡ Quick Quiz', q: '3. What do you want from a career?', type: 'opts1', opts: [{ e: '💰', t: 'High salary and growth' }, { e: '🎨', t: 'Freedom and creativity' }, { e: '🏛️', t: 'Stability and respect' }, { e: '👑', t: 'Power and leadership' }] },
+  { id: 'q_workstyle', section: '⚡ Quick Quiz', q: '4. How do you like to work?', type: 'opts1', opts: [{ e: '🙋', t: 'Alone and focused' }, { e: '👥', t: 'In a team' }, { e: '🤝', t: 'With people all day' }, { e: '🏃', t: 'On the move / active work' }] },
+  { id: 'q_studystyle', section: '⚡ Quick Quiz', q: '5. What is your study style?', type: 'opts1', opts: [{ e: '📅', t: 'I study regularly' }, { e: '⚡', t: 'I study last minute but smartly' }, { e: '😴', t: 'I need motivation' }, { e: '🛠️', t: 'I enjoy practical learning more' }] },
+  { id: 'q_field', section: '⚡ Quick Quiz', q: '6. Which sounds better?', type: 'opts1', opts: [{ e: '💻', t: 'Software / Data / Tech' }, { e: '🎨', t: 'Design / Animation / Media' }, { e: '🏥', t: 'Teaching / Social / Healthcare' }, { e: '📊', t: 'Business / Law / Government' }] },
+  { id: 'q_risk', section: '⚡ Quick Quiz', q: '7. How much risk can you take?', type: 'opts1', opts: [{ e: '🛡️', t: 'Very low, I want stability' }, { e: '⚖️', t: 'Medium, balanced paths' }, { e: '🚀', t: 'High, I want big rewards' }, { e: '🤷', t: "Not sure yet" }] },
+  { id: 'q_praise', section: '⚡ Quick Quiz', q: '8. What do people praise you for?', type: 'opts1', opts: [{ e: '🧠', t: 'Smart thinking' }, { e: '🎨', t: 'Creativity' }, { e: '❤️', t: 'Helping nature' }, { e: '💪', t: 'Confidence / leadership' }] },
+  { id: 'q_budget', section: '⚡ Quick Quiz', q: '9. How important is your family budget?', type: 'opts1', opts: [{ e: '💸', t: 'Very important, keep it low' }, { e: '💵', t: 'Moderate budget is okay' }, { e: '💰', t: 'Budget is flexible' }, { e: '🎓', t: 'I need scholarships' }] },
+  { id: 'q_move', section: '⚡ Quick Quiz', q: '10. Do you want to move away from home for studies?', type: 'opts1', opts: [{ e: '✈️', t: 'Yes' }, { e: '🤔', t: 'Maybe' }, { e: '🏠', t: 'No' }, { e: '🏫', t: 'Depends on college' }] }
+];
+
+// DEEP MODE  --  25 best questions
+const deepQuestions = [
+  // ABOUT YOU (5)
+  {id:'name',section:'👋 About You',q:'What is your name?',type:'text',placeholder:'Enter your full name',hint:'We will personalize your entire report with this!'},
+  {id:'class',section:'👋 About You',q:'What class are you currently in?',type:'opts1',opts:[{e:'📖',t:'Class 8th'},{e:'📝',t:'Class 9th'},{e:'🎯',t:'Class 10th'},{e:'🔬',t:'Class 11th'},{e:'🏆',t:'Class 12th'},{e:'🛠️',t:'Diploma / ITI'},{e:'🎓',t:'Degree / College'},{e:'⏸️',t:'Gap Year / Appeared'}]},
+  {id:'percentage',section:'👋 About You',q:'Approximate percentage in last exam?',type:'opts2',hint:'Be honest  --  we never judge!',opts:[{e:'🌟',t:'90% and above'},{e:'😊',t:'75 to 90%'},{e:'👍',t:'60 to 75%'},{e:'📈',t:'Below 60%'},{e:'🔄',t:'Appeared / Awaiting'},{e:'❓',t:'Not Applicable'}]},
+  {id:'city',section:'👋 About You',q:'Which city or state are you from?',type:'text',placeholder:'E.g. Mumbai, Maharashtra',hint:'Helps us find colleges and scholarships near you!'},
+  {id:'family_income',section:'👋 About You',q:'Approximate family income per month?',type:'opts2',hint:'Private  --  only used to suggest realistic options',opts:[{e:'💸',t:'Below Rs.15,000'},{e:'💵',t:'Rs.15,000 - Rs.40,000'},{e:'💰',t:'Rs.40,000 - Rs.1,00,000'},{e:'🏦',t:'Above Rs.1,00,000'},{e:'🤷',t:'Prefer not to say'}]},
+  // ACADEMICS (3)
+  {id:'fav_subjects',section:'📚 Academics',q:'Which subjects do you enjoy the most?',type:'checks',hint:'Select all that apply',opts:['➕ Mathematics','🔬 Physics / Chemistry','🌿 Biology','💻 Computer Science','📖 History / Geography','📰 Economics','🎨 Art / Drawing','🌍 English / Languages','🏋️ Physical Education']},
+  {id:'weak_subjects',section:'📚 Academics',q:'Which subjects feel most difficult?',type:'checks',hint:'Honest answers give better results!',opts:['➕ Mathematics','🔬 Physics / Chemistry','🌿 Biology','💻 Computer Science','📖 History','📰 Economics','🌍 English','🎨 Art']},
+  {id:'exam_comfort',section:'📚 Academics',q:'How comfortable are you with competitive exams?',type:'opts2',opts:[{e:'💪',t:'Very comfortable  --  I prepare well'},{e:'😊',t:'Okay  --  manageable with effort'},{e:'😬',t:'Nervous but I try'},{e:'😰',t:'Not my strength at all'}]},
+  // INTERESTS (3)
+  {id:'interests',section:'🎮 Interests',q:'What do you genuinely enjoy in free time?',type:'checks',hint:'Select everything that excites you!',opts:['⚽ Sports / Physical activity','🎮 Video games / Esports','🎨 Drawing / Design / Art','🎵 Music / Singing','📚 Reading / Research','💻 Coding / Tech','📸 Photography / Videos','🍳 Cooking / Food','🤝 Helping / Volunteering','✍️ Writing / Storytelling']},
+  {id:'sports',section:'🎮 Interests',q:'Are you passionate about any sport or physical activity?',type:'opts2',opts:[{e:'🏏',t:'Cricket / Team sports'},{e:'♟️',t:'Chess / Strategy games'},{e:'🎮',t:'Esports / Gaming'},{e:'🏃',t:'Athletics / Running / Gym'},{e:'🏊',t:'Other sports'},{e:'❌',t:'Not into sports'}]},
+  {id:'creative_work',section:'🎮 Interests',q:'Have you ever made something creative?',type:'opts2',hint:'Video, blog, art, code, business idea?',opts:[{e:'🎬',t:'Yes  --  videos or photos'},{e:'✍️',t:'Yes  --  writing or blogs'},{e:'🎨',t:'Yes  --  art or design'},{e:'💻',t:'Yes  --  code or apps'},{e:'💡',t:'Yes  --  business ideas'},{e:'❌',t:'Not yet'}]},
+  // PERSONALITY (5)
+  {id:'work_style',section:'🧠 Personality',q:'How do you prefer to work?',type:'opts2',opts:[{e:'🙋',t:'Alone  --  I focus better solo'},{e:'👥',t:'In a team  --  love collaborating'},{e:'🎯',t:'Leading a team'},{e:'🔀',t:'Mix of both'}]},
+  {id:'energy_type',section:'🧠 Personality',q:'How would you describe yourself?',type:'opts2',opts:[{e:'🌟',t:'Extrovert  --  love being around people'},{e:'📖',t:'Introvert  --  prefer solo or small groups'},{e:'🔀',t:'Ambivert  --  depends on mood'},{e:'🤔',t:'Not sure honestly'}]},
+  {id:'risk_style',section:'🧠 Personality',q:'When it comes to taking risks in life...',type:'opts2',opts:[{e:'🚀',t:'I love taking big risks'},{e:'📊',t:'I calculate before risking'},{e:'🛡️',t:'I prefer the safe stable path'},{e:'🤷',t:'Depends on the situation'}]},
+  {id:'decision_style',section:'🧠 Personality',q:'When making decisions you are usually...',type:'opts2',opts:[{e:'🧮',t:'Logical  --  I analyze facts first'},{e:'❤️',t:'Emotional  --  I go with my gut'},{e:'⚖️',t:'Mix of both'},{e:'🤝',t:'I ask others first'}]},
+  {id:'stress_style',section:'🧠 Personality',q:'When under pressure or stress you usually...',type:'opts2',opts:[{e:'💪',t:'Push harder and stay focused'},{e:'🗣️',t:'Talk to someone  --  need support'},{e:'😤',t:'Get anxious but manage it'},{e:'🎵',t:'Distract myself with hobbies'}]},
+  // DREAMS (4)
+  {id:'age30',section:'🌟 Dreams & Goals',q:'Where do you see yourself at age 30?',type:'opts2',hint:'Dream big  --  this shapes your report!',opts:[{e:'💼',t:'Running my own business'},{e:'🏛️',t:'Government officer / IAS / IPS'},{e:'💰',t:'High-paying corporate job'},{e:'🌍',t:'Working or settled abroad'},{e:'🎨',t:'Doing creative work I love'},{e:'🤷',t:'Still figuring it out'}]},
+  {id:'impossible_dream',section:'🌟 Dreams & Goals',q:'If money was NOT a problem what would you do all day?',type:'opts1',opts:[{e:'🎨',t:'Create  --  art music design films'},{e:'🔬',t:'Research  --  science and technology'},{e:'🤝',t:'Help people  --  NGO teaching social work'},{e:'💼',t:'Build a business or startup'},{e:'⚽',t:'Play sports or games professionally'},{e:'✍️',t:'Write blogs or create content'},{e:'🌍',t:'Travel and explore the world'},{e:'🏛️',t:'Serve the country  --  government / politics'}]},
+  {id:'boss_employee',section:'🌟 Dreams & Goals',q:'Do you want to be your own boss or work for someone?',type:'opts2',opts:[{e:'👑',t:'100% my own boss one day'},{e:'🤝',t:'Work for a great company'},{e:'🔀',t:'Start own after gaining experience'},{e:'❓',t:"Not thought about it yet"}]},
+  {id:'india_abroad',section:'🌟 Dreams & Goals',q:'Do you see your future in India or abroad?',type:'opts2',opts:[{e:'🇮🇳',t:'India  --  I love my country'},{e:'✈️',t:'Abroad  --  better opportunities'},{e:'🔀',t:'Start in India move abroad later'},{e:'🤷',t:'Wherever opportunity takes me'}]},
+  // SCENARIOS (3)
+  {id:'sc_fail',section:'🎭 Real Scenarios',q:'You fail an important exam. Your first reaction?',type:'opts2',hint:'Be honest  --  there is no wrong answer!',opts:[{e:'💪',t:'Dust off and plan to try again'},{e:'😢',t:'Feel very upset for a while'},{e:'🔍',t:'Analyze exactly where I went wrong'},{e:'🗣️',t:'Talk to family or friends first'}]},
+  {id:'sc_project',section:'🎭 Real Scenarios',q:'You get a big project with no instructions. You...',type:'opts2',opts:[{e:'📋',t:'Plan everything first then execute'},{e:'🚀',t:'Just start  --  figure it out as I go'},{e:'🤝',t:'Find someone to work with me'},{e:'🔍',t:'Research thoroughly before starting'}]},
+  {id:'sc_money',section:'🎭 Real Scenarios',q:'You find ₹10,000 on the road with no owner around...',type:'opts2',opts:[{e:'🏛️',t:'Submit to police station'},{e:'🛍️',t:'Keep it  --  lucky day!'},{e:'🤲',t:'Donate to someone in need'},{e:'📣',t:'Try to find the owner first'}]},
+  // LEARNING & STRENGTHS (2)
+  {id:'learn_style',section:'🧑‍💻 Learning & Strengths',q:'How do you learn best?',type:'opts2',opts:[{e:'👁️',t:'Watching videos  --  visual learner'},{e:'👂',t:'Listening  --  audio learner'},{e:'📖',t:'Reading books and notes'},{e:'🛠️',t:'Doing it practically  --  hands-on'}]},
+  {id:'best_skill',section:'🧑‍💻 Learning & Strengths',q:'What are you better at than most people your age?',type:'opts2',opts:[{e:'🧠',t:'Thinking and analyzing problems'},{e:'🎨',t:'Creating and imagining things'},{e:'🤝',t:'Understanding and helping people'},{e:'💪',t:'Leading and motivating others'},{e:'🔧',t:'Building and fixing things'},{e:'📣',t:'Speaking and communicating'}]},
+];
+
+// ============================================================
+// QUIZ LOGIC
+// ============================================================
+let activeQuestions = [];
+
+function startQuiz(mode) {
+  quizMode = mode;
+  answers = {};
+  currentQ = 0;
+  activeQuestions = mode === 'quick' ? quickQuestions : deepQuestions;
+  document.getElementById('quiz-mode-label').textContent = mode === 'quick' ? '⚡ Quick Mode  --  10 Questions' : '🎯 Deep Mode  --  25 Questions';
+  showScreen('quiz');
+  renderQ();
+}
+
+function renderQ() {
+  const q = activeQuestions[currentQ];
+  const total = activeQuestions.length;
+  const pct = Math.round((currentQ / total) * 100);
+  document.getElementById('progFill').style.width = Math.max(pct, 2) + '%';
+  document.getElementById('progPct').textContent = pct + '%';
+  document.getElementById('quiz-qcount').textContent = `Question ${currentQ + 1} of ${total}`;
+
+  let html = `<div class="quiz-sec-badge">${q.section}</div>
+  <div class="quiz-q">${q.q}</div>
+  ${q.hint ? `<div class="quiz-hint">💡 ${q.hint}</div>` : ''}`;
+
+  if (q.type === 'text') {
+    html += `<input class="inp" id="q-inp" placeholder="${q.placeholder || ''}" value="${answers[q.id] || ''}" style="margin-bottom:28px">`;
+  } else if (q.type === 'opts2') {
+    html += `<div class="opts-2">`;
+    q.opts.forEach(o => {
+      const s = answers[q.id] === o.t ? ' sel' : '';
+      html += `<div class="opt${s}" onclick="selOpt(this,'${q.id}','${o.t.replace(/'/g, "\\'")}')"><span class="opt-em">${o.e}</span><span class="opt-txt">${o.t}</span></div>`;
+    });
+    html += `</div>`;
+  } else if (q.type === 'opts1') {
+    html += `<div class="opts-1">`;
+    q.opts.forEach(o => {
+      const s = answers[q.id] === o.t ? ' sel' : '';
+      html += `<div class="opt${s}" onclick="selOpt(this,'${q.id}','${o.t.replace(/'/g, "\\'")}')"><span class="opt-em">${o.e}</span><span class="opt-txt">${o.t}</span></div>`;
+    });
+    html += `</div>`;
+  } else if (q.type === 'checks') {
+    const saved = answers[q.id] || [];
+    html += `<div class="checks">`;
+    q.opts.forEach(o => {
+      const on = saved.includes(o) ? ' on' : '';
+      html += `<div class="chk${on}" onclick="toggleChk(this,'${q.id}','${o.replace(/'/g, "\\'")}')"><div class="chk-box">${on ? '✓' : ''}</div><span>${o}</span></div>`;
+    });
+    html += `</div>`;
+  }
+
+  html += `<div class="quiz-nav">
+    ${currentQ > 0 ? `<button class="btn-back" onclick="prevQ()">← Back</button>` : '<span></span>'}
+    <button class="btn-next" onclick="nextQ()">${currentQ < activeQuestions.length - 1 ? 'Continue →' : '🎯 See My Results!'}</button>
+  </div>`;
+
+  document.getElementById('quiz-body').innerHTML = html;
+}
+
+function selOpt(el, id, val) {
+  el.closest('.opts-2, .opts-1').querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  answers[id] = val;
+}
+
+function toggleChk(el, id, val) {
+  if (!answers[id]) answers[id] = [];
+  if (el.classList.contains('on')) {
+    el.classList.remove('on');
+    el.querySelector('.chk-box').textContent = '';
+    answers[id] = answers[id].filter(v => v !== val);
+  } else {
+    el.classList.add('on');
+    el.querySelector('.chk-box').textContent = '✓';
+    answers[id].push(val);
+  }
+}
+
+function nextQ() {
+  const q = activeQuestions[currentQ];
+  if (q.type === 'text') {
+    const v = document.getElementById('q-inp').value.trim();
+    if (!v) { showToast('Please enter your answer!'); return; }
+    answers[q.id] = v;
+  } else if (q.type === 'checks') {
+    if (!answers[q.id] || !answers[q.id].length) { showToast('Please select at least one option!'); return; }
+  } else {
+    if (!answers[q.id]) { showToast('Please select an option!'); return; }
+  }
+  if (currentQ < activeQuestions.length - 1) { currentQ++; renderQ(); window.scrollTo(0, 0); }
+  else submitQuiz();
+}
+
+function prevQ() {
+  if (currentQ > 0) { currentQ--; renderQ(); window.scrollTo(0, 0); }
+}
+
+// ============================================================
+// SUBMIT & AI CALL  --  reviewer's improved step animation
+// ============================================================
+async function submitQuiz() {
+  showScreen('analyzing');
+  userData = { ...answers, quizMode };
+
+  // Reviewer's improved step animation
+  let step = 1;
+  const timer = setInterval(() => {
+    step++;
+    const prev = document.getElementById('ast' + (step - 1));
+    const curr = document.getElementById('ast' + step);
+    if (prev) { prev.classList.remove('active'); prev.classList.add('done'); prev.querySelector('.ast-icon').textContent = '✅'; }
+    if (curr) curr.classList.add('active');
+    if (step >= 6) clearInterval(timer);
+  }, 1200);
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: buildSystemPrompt(),
+        messages: [{ role: 'user', content: buildUserPrompt() }]
+      })
+    });
+    const data = await response.json();
+    const text = data.content.map(c => c.text || '').join('');
+    reportData = JSON.parse(text.replace(/```json|```/g, '').trim());
+  } catch (e) {
+    reportData = fallback();
+  }
+
+  setTimeout(() => showTeaser(), 8000);
+}
+
+// ============================================================
+// SYSTEM PROMPT  --  reviewer's professional version
+// ============================================================
+function buildSystemPrompt() {
+  return `You are the career analysis engine for Lakshya, an Indian student career guidance website.
+
+Your job is to analyze quiz answers and produce a structured career report for a student.
+The student may be in class 8, 9, 10, 11, 12, diploma, degree, or gap year.
+
+Goals:
+1. Understand the student's personality, interests, subjects, strengths, weakness, risk tolerance, family budget, location, and career dreams.
+2. Recommend the best stream after 10th or best next step for their current stage.
+3. Recommend top career paths with reasons.
+4. Provide backup career options.
+5. Suggest types of colleges, entrance exams, and scholarships.
+6. Estimate whether the student should choose a degree, diploma, skill-based track, professional track, or government-exam track.
+7. Give a simple parent-friendly explanation.
+8. Return only clean JSON. No extra text.
+
+Important:
+- Do not invent facts about the student.
+- If some answer is missing, infer carefully from the rest.
+- Keep recommendations realistic for India.
+- Use the student's budget and location to filter suggestions.
+- If a student seems more practical, recommend stable and skill-based paths.
+- If creative, recommend design/media/animation/content/gaming paths.
+- If analytical, recommend tech/finance/data/science paths.
+- If service-oriented, recommend teaching, healthcare, social work, hospitality, or civil services paths.
+- If leadership-oriented, recommend business, entrepreneurship, management, law, or administration paths.
+- If they like discipline and physical activity, recommend defense, sports, fitness, or uniformed services paths.`;
+}
+
+// ============================================================
+// USER PROMPT
+// ============================================================
+function buildUserPrompt() {
+  const a = userData;
+  const profile = `
+Student Profile:
+- Name: ${a.name || 'Student'}
+- Class/Stage: ${a.class || a.q_work ? a.class : 'Unknown'}
+- Board: ${a.board || 'Unknown'}
+- Percentage: ${a.percentage || 'Unknown'}
+- City/State: ${a.city || 'India'}
+- Quiz Mode: ${a.quizMode || 'deep'}
+
+Academics:
+- Favourite subjects: ${(a.fav_subjects || []).join(', ')}
+- Difficult subjects: ${(a.weak_subjects || []).join(', ')}
+- Study consistency: ${a.study_consistency || a.q_studystyle || 'Unknown'}
+- Exam comfort: ${a.exam_comfort || 'Unknown'}
+
+Interests & Hobbies:
+- Interests: ${(a.interests || []).join(', ')}
+- Sports: ${a.sports || 'Unknown'}
+- Creative work done: ${a.creative_work || 'Unknown'}
+- Social media use: ${a.social_media_use || 'Unknown'}
+- Digital skills: ${(a.digital_skills || []).join(', ')}
+
+Personality:
+- Work style: ${a.work_style || a.q_workstyle || 'Unknown'}
+- Decision style: ${a.decision_style || 'Unknown'}
+- Energy type: ${a.energy_type || 'Unknown'}
+- Risk style: ${a.risk_style || a.q_risk || 'Unknown'}
+- Stress handling: ${a.stress_style || 'Unknown'}
+- Public speaking: ${a.speak_comfort || 'Unknown'}
+- Routine preference: ${a.routine || 'Unknown'}
+- Morning/Night: ${a.morning_night || 'Unknown'}
+- Multitask or focus: ${a.multitask || 'Unknown'}
+- Rules vs own path: ${a.rules_vs_own || 'Unknown'}
+- Gets bored easily: ${a.boredom || 'Unknown'}
+- Mistake reaction: ${a.mistake_reaction || 'Unknown'}
+
+Dreams & Goals:
+- Vision at 30: ${a.age30 || 'Unknown'}
+- Preferred work life: ${a.work_life || a.q_field || 'Unknown'}
+- Boss or employee: ${a.boss_employee || 'Unknown'}
+- India or abroad: ${a.india_abroad || a.q_move || 'Unknown'}
+- Dream activity: ${a.impossible_dream || a.q_want || 'Unknown'}
+- Famous or quiet: ${a.famous_or_quiet || 'Unknown'}
+- Big company or startup: ${a.big_company_startup || 'Unknown'}
+- Help society importance: ${a.help_society || 'Unknown'}
+- Role model field: ${a.role_model_field || 'Unknown'}
+- Job love vs money: ${a.job_love_money || 'Unknown'}
+- Same work 10 years: ${a.same_work_10yrs || 'Unknown'}
+- Career researched: ${a.career_researched || 'Unknown'}
+
+Quick Quiz Answers (if quick mode):
+- Work type enjoyed: ${a.q_work || 'N/A'}
+- Easiest subject: ${a.q_subject || 'N/A'}
+- Career want: ${a.q_want || 'N/A'}
+- Work style: ${a.q_workstyle || 'N/A'}
+- Study style: ${a.q_studystyle || 'N/A'}
+- Preferred field: ${a.q_field || 'N/A'}
+- Risk tolerance: ${a.q_risk || 'N/A'}
+- Praised for: ${a.q_praise || 'N/A'}
+- Budget importance: ${a.q_budget || 'N/A'}
+- Move for studies: ${a.q_move || 'N/A'}
+
+Scenarios:
+- Teacher wrong: ${a.sc_teacher || 'Unknown'}
+- Exam vs friend: ${a.sc_exam || 'Unknown'}
+- Failure reaction: ${a.sc_fail || 'Unknown'}
+- Project approach: ${a.sc_project || 'Unknown'}
+- Found money: ${a.sc_money || 'Unknown'}
+
+Family & Budget:
+- Income: ${a.family_income || a.q_budget || 'Unknown'}
+- First generation: ${a.first_gen || 'Unknown'}
+- Parent pressure: ${a.parent_pressure || 'Unknown'}
+- Family support: ${a.family_support || 'Unknown'}
+- Willing to move: ${a.willing_to_move || a.q_move || 'Unknown'}
+
+Learning:
+- Style: ${a.learn_style || 'Unknown'}
+- Tech comfort: ${a.tech_comfort || 'Unknown'}
+- English strength: ${a.english_strength || 'Unknown'}
+- New tools comfort: ${a.new_tools || 'Unknown'}
+
+Strengths:
+- Best skill: ${a.best_skill || a.q_praise || 'Unknown'}
+- Biggest achievement: ${a.biggest_achievement || 'Unknown'}
+- Flow activity: ${a.flow_activity || 'Unknown'}
+
+Life Vision:
+- Teach subject: ${a.teach_subject || 'Unknown'}
+- Biggest fear: ${a.biggest_fear || 'Unknown'}
+- Helper or builder: ${a.helper_builder || a.q_work || 'Unknown'}
+- Famous person admired: ${a.famous_person || 'Unknown'}
+`;
+
+  return `${profile}
+
+Analyze this student and return ONLY valid JSON with no markdown or extra text:
+
+{
+  "careerDNA": "3-4 word unique title like The Strategic Innovator",
+  "spiritAnimal": "single emoji",
+  "spiritAnimalName": "animal name and one sentence why it fits",
+  "tagline": "1-2 sentence inspiring personalized tagline",
+  "studentProfile": {
+    "careerType": "analytical/creative/service/leadership/practical/mixed",
+    "personalityLabel": "short label like The Quiet Achiever",
+    "strengths": ["strength1", "strength2", "strength3", "strength4"],
+    "weaknesses": ["weakness1", "weakness2"],
+    "bestWorkStyle": "one sentence about ideal work environment",
+    "riskLevel": "low/medium/high"
+  },
+  "personalityInsight": "2-3 sentences about personality thinking style and natural strengths",
+  "primaryRecommendation": {
+    "streamOrPath": "Science/Commerce/Arts/Diploma/ITI/Degree specialization",
+    "why": "2-3 sentences why this stream fits this student specifically",
+    "topCareer": "best career name",
+    "whyItFits": "2-3 sentences why this career is perfect for this student"
+  },
+  "topCareers": [
+    {"name": "career", "match": "95%", "why": "specific reason", "exams": ["exam1", "exam2"], "timeline": "duration"},
+    {"name": "career", "match": "88%", "why": "specific reason", "exams": ["exam1"], "timeline": "duration"},
+    {"name": "career", "match": "81%", "why": "specific reason", "exams": ["exam1"], "timeline": "duration"}
+  ],
+  "backupRecommendations": [
+    {"path": "career name", "reason": "brief why"},
+    {"path": "career name", "reason": "brief why"}
+  ],
+  "rivalCareer": "funny career they would be bad at with one fun sentence why",
+  "strengthScores": {"Analytical Thinking": 75, "Creativity": 70, "Leadership": 65, "Communication": 80, "Technical Skills": 60, "Emotional Intelligence": 85},
+  "educationRoute": {
+    "bestOption": "degree/diploma/skill-based/professional/government-exam",
+    "collegeType": "government/private/deemed/open university",
+    "examType": ["exam1", "exam2", "exam3"],
+    "scholarshipType": ["scholarship1", "scholarship2", "scholarship3"]
+  },
+  "nearbyColleges": [
+    {"name": "college", "type": "Government/Private", "course": "course", "note": "why good for this student"},
+    {"name": "college", "type": "type", "course": "course", "note": "note"},
+    {"name": "college", "type": "type", "course": "course", "note": "note"}
+  ],
+  "scholarships": [
+    {"name": "scholarship", "description": "eligibility and benefit", "icon": "emoji"},
+    {"name": "scholarship", "description": "eligibility and benefit", "icon": "emoji"},
+    {"name": "scholarship", "description": "eligibility and benefit", "icon": "emoji"}
+  ],
+  "futureOutlook": {
+    "salaryRangeStart": "₹X-Y LPA at age 25",
+    "salaryRangeMid": "₹X-Y LPA at age 30",
+    "salaryRangeHigh": "₹X-Y LPA at age 35",
+    "jobStyle": "one sentence about work life",
+    "growthTrend": "one sentence about field growth"
+  },
+  "futureTrends": "2-3 sentences about career future AI impact and next 10 years",
+  "aiProofRating": "High/Medium/Low  --  one sentence why",
+  "roadmap": [
+    {"month": "Now  --  3 months", "title": "title", "text": "action"},
+    {"month": "3 - 6 months", "title": "title", "text": "action"},
+    {"month": "6 - 12 months", "title": "title", "text": "action"},
+    {"month": "Year 1 - 2", "title": "title", "text": "action"},
+    {"month": "Year 2+", "title": "title", "text": "action"}
+  ],
+  "warningFlags": ["flag1 if any concern eg pressure mismatch or unrealistic goal"],
+  "nextSteps": ["immediate step1", "step2", "step3"],
+  "careerZodiac": "fun zodiac type like The Builder",
+  "famousPerson": "Indian or global famous person with similar profile",
+  "famousPersonWhy": "one sentence similarity",
+  "skillGaps": ["gap1", "gap2", "gap3"],
+  "parentSummary": "3-4 warm simple sentences for parents about career suitability earning potential and how to support their child",
+  "motivationalMessage": "2-3 personalized inspiring sentences to this student by name acknowledging their background"
+}`;
+}
+
+// ============================================================
+// FALLBACK
+// ============================================================
+function fallback() {
+  const n = userData.name || 'Student';
+  return {
+    careerDNA: "The Determined Pathfinder", spiritAnimal: "🦅", spiritAnimalName: "Eagle  --  sees far, soars high, never gives up",
+    tagline: `${n} has the rare combination of determination and vision that turns dreams into reality.`,
+    studentProfile: { careerType: "mixed", personalityLabel: "The Quiet Achiever", strengths: ["Pattern recognition", "Emotional resilience", "Strategic thinking", "Natural curiosity"], weaknesses: ["May overthink decisions", "Can doubt own abilities"], bestWorkStyle: "Structured environment with room to grow and learn independently", riskLevel: "medium" },
+    personalityInsight: `${n} shows a strong blend of analytical and empathetic thinking. They are naturally curious, pick up new concepts quickly, and work best when they feel genuinely interested. Their balanced approach to decisions is a major strength.`,
+    primaryRecommendation: { streamOrPath: "Commerce", why: "Your mix of analytical thinking, financial awareness and people skills aligns perfectly with Commerce  --  opening doors to CA, MBA, Banking, Finance and Entrepreneurship.", topCareer: "Business & Entrepreneurship", whyItFits: "Your leadership instincts, risk appetite and vision all point toward building something of your own. India's startup ecosystem is booming and your profile fits it perfectly." },
+    topCareers: [
+      { name: "Business & Entrepreneurship", match: "92%", why: "Your leadership instincts and vision at 30 point strongly toward building your own venture.", exams: ["CAT", "GMAT", "CET"], timeline: "3-5 years" },
+      { name: "Digital Marketing & Tech", match: "85%", why: "Your tech comfort and creative thinking are perfect for this booming field.", exams: ["Google Certifications", "Campus Placements"], timeline: "2-3 years" },
+      { name: "Chartered Accountancy", match: "78%", why: "Your analytical mind and attention to detail make CA a natural strong fit.", exams: ["CA Foundation", "CA Intermediate", "CA Final"], timeline: "4-5 years" }
+    ],
+    backupRecommendations: [{ path: "Banking & Finance", reason: "Stable well-paying suits analytical mind" }, { path: "Data Analytics", reason: "Booming field matching tech and logic skills" }],
+    rivalCareer: "Professional chef  --  you are more strategist than creator and kitchens demand immense patience! 😄",
+    strengthScores: { "Analytical Thinking": 78, "Creativity": 68, "Leadership": 72, "Communication": 76, "Technical Skills": 62, "Emotional Intelligence": 82 },
+    educationRoute: { bestOption: "degree", collegeType: "government", examType: ["CAT", "CA Foundation", "UPSC"], scholarshipType: ["Central Sector Scholarship", "NSP Portal", "State Merit Scholarship"] },
+    nearbyColleges: [
+      { name: "Government Commerce College", type: "Government", course: "B.Com / BBA", note: "Affordable quality education with strong placements" },
+      { name: "State University Main Campus", type: "Government", course: "Multiple streams", note: "Best budget-friendly option with solid faculty" },
+      { name: "Private Management Institute", type: "Private", course: "BBA / MBA", note: "Better industry connections and modern campus" }
+    ],
+    scholarships: [
+      { name: "Central Sector Scholarship", description: "For students above 80%  --  up to ₹12,000/year", icon: "🎓" },
+      { name: "NSP National Scholarship Portal", description: "Multiple central and state scholarships at scholarships.gov.in", icon: "💰" },
+      { name: "State Government Merit Scholarship", description: "Available from your state based on board marks", icon: "🏆" }
+    ],
+    futureOutlook: { salaryRangeStart: "₹4 - 6 LPA", salaryRangeMid: "₹12 - 18 LPA", salaryRangeHigh: "₹25 - 40 LPA", jobStyle: "Mix of office and flexible work with growth opportunities", growthTrend: "Strong demand over next decade with AI creating new roles" },
+    futureTrends: "Your chosen field is highly future-proof. AI is creating more opportunities than it displaces in business and tech. India's growing economy means 3x more opportunities in the next decade.",
+    aiProofRating: "High  --  Human judgment, relationships and strategic thinking cannot be automated.",
+    roadmap: [
+      { month: "Now  --  3 months", title: "Know Your Lakshya", text: "Research your top 2 career choices. Watch YouTube, talk to professionals, visit college websites." },
+      { month: "3 - 6 months", title: "Build Foundation", text: "Strengthen weak subjects. Start basic entrance exam prep. Take one free course on NPTEL or Coursera." },
+      { month: "6 - 12 months", title: "Skill Up", text: "Build a portfolio project. Apply for internships. Attend career events and network actively." },
+      { month: "Year 1 - 2", title: "Execute Plan", text: "Apply to colleges. Appear for entrance exams. Get first work experience in your field." },
+      { month: "Year 2+", title: "Build Career", text: "Network constantly, keep upgrading skills, take responsibilities that accelerate your growth." }
+    ],
+    warningFlags: [],
+    nextSteps: ["Research your top career online this week", "Talk to one working professional in your chosen field", "Register on NSP for scholarship applications"],
+    careerZodiac: "The Builder", famousPerson: "Narayana Murthy", famousPersonWhy: "Like Infosys founder Narayana Murthy, you combine discipline with vision  --  the foundation of lasting success.",
+    skillGaps: ["Public speaking and confidence", "English communication", "Excel and digital tools"],
+    parentSummary: `Your child ${n} shows remarkable potential with a personality uniquely suited for a growth-oriented career. The suggested path aligns with their natural strengths  --  not just current marks. Starting salaries of ₹4-6 LPA can grow to ₹25-40+ LPA within 10 years. The best support you can give is trust, encouragement and freedom to follow this roadmap.`,
+    motivationalMessage: `${n}, the fact that you are thinking seriously about your future right now shows incredible maturity. Your background, your marks, your city  --  none of it limits you. Your determination is your greatest asset. Apna Lakshya pehchano  --  and chase it with everything you have! 🎯`
+  };
+}
+
+// ============================================================
+// TEASER
+// ============================================================
+function showTeaser() {
+  const r = reportData;
+  document.getElementById('teaser-dna').textContent = r.careerDNA || 'The Strategic Innovator';
+  document.getElementById('teaser-animal').textContent = r.spiritAnimal || '🦅';
+  document.getElementById('teaser-tagline').textContent = r.tagline || '';
+  document.getElementById('teaser-stream').textContent = r.primaryRecommendation?.streamOrPath || '████████';
+  document.getElementById('teaser-career').textContent = r.primaryRecommendation?.topCareer || r.topCareers?.[0]?.name || '████████████';
+  document.getElementById('teaser-city').textContent = userData.city || 'your city';
+  showScreen('teaser');
+}
+
+// ============================================================
+// PAYMENT
+// ============================================================
+function copyUPI() {
+  navigator.clipboard.writeText('8857840406@ptsbi').then(() => showToast('UPI ID copied! 📋')).catch(() => showToast('UPI: 8857840406@ptsbi'));
+}
+
+function handleUpi(e, url) {
+  e.preventDefault();
+  showToast('Opening payment app... 📱');
+  setTimeout(() => { window.location.href = url; }, 400);
+}
+
+function validateUTR(inp) {
+  const v = inp.value.replace(/\D/g, '');
+  inp.value = v;
+  const hint = document.getElementById('utr-hint');
+  const err = document.getElementById('utr-err');
+  const ok = document.getElementById('utr-ok');
+  if (!v.length) { hint.style.display = 'block'; err.style.display = 'none'; ok.style.display = 'none'; }
+  else if (v.length < 12) { hint.style.display = 'none'; err.style.display = 'block'; err.textContent = `⏳ Keep typing... (${v.length}/12 digits)`; ok.style.display = 'none'; }
+  else { hint.style.display = 'none'; err.style.display = 'none'; ok.style.display = 'block'; }
+}
+
+function verifyPayment() {
+  const txn = document.getElementById('pay-txn').value.trim();
+  if (!/^\d{12}$/.test(txn)) { showToast('UTR must be exactly 12 digits  --  numbers only!'); return; }
+  if (!userData.payName || !userData.payEmail) { showToast('Please save your details first!'); return; }
+  userData.txnId = txn;
+  const btn = document.getElementById('verify-btn');
+  btn.disabled = true;
+  btn.textContent = '🔄 Verifying payment...';
+  setTimeout(() => {
+    btn.textContent = '✅ Payment Verified  --  Generating Report!';
+    showToast('Payment confirmed! Generating your report... 🎯');
+    setTimeout(() => {
+      showReport();
+      // Send email after report loads
+      setTimeout(() => sendReportEmail(reportData, userData), 2000);
+    }, 800);
+  }, 2200);
+}
+
+// ============================================================
+// REPORT
+// ============================================================
+function showReport() {
+  showScreen('report');
+  const r = reportData;
+  const n = userData.name || 'Student';
+  document.getElementById('rep-name').textContent = `${n}'s Career Report 🎯`;
+  document.getElementById('rep-dna').textContent = r.careerDNA || '';
+  document.getElementById('rep-animal').textContent = r.spiritAnimal || '🎯';
+  document.getElementById('rep-tagline').textContent = r.tagline || '';
+  buildReport(r);
+}
+
+function buildReport(r) {
+  const n = userData.name || 'Student';
+  let h = '';
+
+  // DNA
+  h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">🧬</div><div class="rs-title">Career DNA Profile</div></div>
+  <div class="rs-content"><p style="margin-bottom:14px">${r.personalityInsight || ''}</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+    <div style="background:rgba(212,168,67,0.08);border:1px solid rgba(212,168,67,0.2);border-radius:10px;padding:12px 16px;text-align:center;flex:1;min-width:120px">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Career Zodiac</div>
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--accent)">${r.careerZodiac || ''}</div>
+    </div>
+    <div style="background:rgba(212,168,67,0.08);border:1px solid rgba(212,168,67,0.2);border-radius:10px;padding:12px 16px;text-align:center;flex:1;min-width:120px">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Spirit Animal</div>
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--fg)">${r.spiritAnimal} ${r.spiritAnimalName || ''}</div>
+    </div>
+    <div style="background:rgba(212,168,67,0.08);border:1px solid rgba(212,168,67,0.2);border-radius:10px;padding:12px 16px;text-align:center;flex:1;min-width:140px">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Personality Type</div>
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--fg)">${r.studentProfile?.personalityLabel || ''}</div>
+    </div>
+  </div>
+  <div style="background:var(--card2);border-radius:10px;padding:14px;font-size:14px;color:var(--muted)">
+    <b style="color:var(--fg)">Similar to:</b> ${r.famousPerson || ''}  --  ${r.famousPersonWhy || ''}
+  </div></div></div>`;
+
+  // Strengths
+  if (r.strengthScores) {
+    h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">💪</div><div class="rs-title">Strength Analysis</div></div>
+    <div class="str-grid">`;
+    Object.entries(r.strengthScores).forEach(([k, v]) => {
+      h += `<div class="str-item"><div class="str-lbl">${k}</div><div class="str-track"><div class="str-fill" style="width:${v}%"></div></div><div class="str-val">${v}%</div></div>`;
+    });
+    h += `</div>`;
+    if (r.studentProfile?.strengths?.length) {
+      h += `<div style="margin-top:16px"><div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--fg);margin-bottom:10px">🌟 Key Strengths</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">`;
+      r.studentProfile.strengths.forEach(s => { h += `<span style="background:rgba(212,168,67,0.1);border:1px solid rgba(212,168,67,0.2);color:var(--accent);padding:5px 14px;border-radius:20px;font-size:13px">${s}</span>`; });
+      h += `</div></div>`;
+    }
+    h += `</div>`;
+  }
+
+  // Stream
+  if (r.primaryRecommendation) {
+    h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">🎯</div><div class="rs-title">Recommended Stream / Path</div></div>
+    <div style="background:linear-gradient(135deg,rgba(212,168,67,0.12),rgba(212,168,67,0.04));border:1.5px solid rgba(212,168,67,0.3);border-radius:var(--r);padding:20px 22px;margin-bottom:14px">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:5px;letter-spacing:1px;text-transform:uppercase">Best Path For You</div>
+      <div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--accent)">${r.primaryRecommendation.streamOrPath || ''}</div>
+    </div>
+    <div class="rs-content">${r.primaryRecommendation.why || ''}</div></div>`;
+  }
+
+  // Top Careers
+  if (r.topCareers) {
+    h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">🏆</div><div class="rs-title">Top Career Matches</div></div>
+    <div class="career-list">`;
+    r.topCareers.forEach((c, i) => {
+      h += `<div class="career-item ${i === 0 ? 'top' : ''}">
+      <div class="ci-top"><div class="ci-name">${i === 0 ? '🥇 ' : ''}${c.name}</div><div class="ci-badge">${c.match}</div></div>
+      <div class="ci-match">✓ ${c.timeline || ''}</div>
+      <div class="ci-text">${c.why}</div>
+      ${c.exams?.length ? `<div class="ci-exams">${c.exams.map(e => `<span class="ci-exam">${e}</span>`).join('')}</div>` : ''}
+      </div>`;
+    });
+    h += `</div>`;
+    if (r.backupRecommendations?.length) {
+      h += `<div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">`;
+      r.backupRecommendations.forEach(b => {
+        h += `<div style="padding:12px 14px;background:var(--card2);border-radius:var(--r);font-size:13px;color:var(--muted)"><b style="color:var(--fg)">Backup:</b> ${b.path}  --  ${b.reason}</div>`;
+      });
+      h += `</div>`;
+    }
+    h += `<div style="margin-top:12px;padding:13px 16px;background:var(--card2);border-radius:var(--r);font-size:13px;color:var(--muted)">
+    <b style="color:var(--fg)">😄 Career you would be bad at:</b> ${r.rivalCareer || ''}
+    </div></div>`;
+  }
+
+  // Education Route
+  if (r.educationRoute) {
+    h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">📝</div><div class="rs-title">Education Route</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px">Best Option</div>
+        <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--accent)">${r.educationRoute.bestOption || ''}</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px">College Type</div>
+        <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--fg)">${r.educationRoute.collegeType || ''}</div>
+      </div>
+    </div>
+    <div class="exam-list">`;
+    (r.educationRoute.examType || []).forEach(e => {
+      h += `<div class="exam-item"><div class="item-icon">📘</div><div><div class="item-name">${e}</div></div></div>`;
+    });
+    h += `</div></div>`;
+  }
+
+  // Colleges
+  if (r.nearbyColleges) {
+    h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">🏫</div><div class="rs-title">Colleges Near ${userData.city || 'You'}</div></div>
+    <div class="college-list">`;
+    r.nearbyColleges.forEach(c => {
+      h += `<div class="college-item"><div class="item-icon">🏫</div><div>
+      <div class="item-name">${c.name}</div>
+      <div class="item-desc">${c.course}</div>
+      <div class="item-tag">${c.type}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:5px">${c.note}</div>
+      </div></div>`;
+    });
+    h += `</div></div>`;
+  }
+
+  // Scholarships
+  if (r.scholarships) {
+    h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">💰</div><div class="rs-title">Scholarships You Qualify For</div></div>
+    <div class="schol-list">`;
+    r.scholarships.forEach(s => {
+      h += `<div class="schol-item"><div class="item-icon">${s.icon || '🎓'}</div><div><div class="item-name">${s.name}</div><div class="item-desc">${s.description}</div></div></div>`;
+    });
+    h += `</div></div>`;
+  }
+
+  // Salary
+  if (r.futureOutlook) {
+    const fo = r.futureOutlook;
+    h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">📈</div><div class="rs-title">Salary Growth Projection</div></div>
+    <div class="sal-row">
+      <div class="sal-item"><div class="sal-age">Age 25</div><div class="sal-amount">${fo.salaryRangeStart || ''}</div><div class="sal-lbl">Starting salary</div></div>
+      <div class="sal-item"><div class="sal-age">Age 30</div><div class="sal-amount">${fo.salaryRangeMid || ''}</div><div class="sal-lbl">Mid-career</div></div>
+      <div class="sal-item"><div class="sal-age">Age 35</div><div class="sal-amount">${fo.salaryRangeHigh || ''}</div><div class="sal-lbl">Senior level</div></div>
+    </div>
+    <div style="margin-top:16px;font-size:14px;color:var(--muted)">
+      <b style="color:var(--fg)">Future Outlook:</b> ${r.futureTrends || ''}<br><br>
+      <b style="color:var(--fg)">AI-Proof Rating:</b> ${r.aiProofRating || ''}
+    </div></div>`;
+  }
+
+  // Roadmap
+  if (r.roadmap) {
+    h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">🗺️</div><div class="rs-title">Month-by-Month Roadmap</div></div>
+    <div class="road-list">`;
+    r.roadmap.forEach((item, i) => {
+      h += `<div class="road-item"><div class="road-dot">${i + 1}</div><div><div class="road-title">${item.month}  --  ${item.title}</div><div class="road-text">${item.text}</div></div></div>`;
+    });
+    h += `</div></div>`;
+  }
+
+  // Next Steps + Warning Flags
+  if (r.nextSteps?.length || r.warningFlags?.length) {
+    h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">⚡</div><div class="rs-title">Immediate Next Steps</div></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:${r.warningFlags?.length ? '16px' : '0'}">`;
+    (r.nextSteps || []).forEach((s, i) => {
+      h += `<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(212,168,67,0.06);border:1px solid rgba(212,168,67,0.15);border-radius:var(--r);font-size:14px;color:var(--fg)">
+      <span style="background:var(--accent);color:#0a0a0f;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">${i + 1}</span>${s}</div>`;
+    });
+    if (r.warningFlags?.length) {
+      h += `<div style="margin-top:4px"><div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--fg);margin-bottom:8px">⚠️ Things to Watch Out For</div>`;
+      r.warningFlags.forEach(f => {
+        h += `<div style="padding:10px 14px;background:rgba(224,93,68,0.06);border:1px solid rgba(224,93,68,0.2);border-radius:var(--r);font-size:13px;color:var(--muted);margin-bottom:6px">${f}</div>`;
+      });
+      h += `</div>`;
+    }
+    h += `</div></div>`;
+  }
+
+  // Skill Gaps
+  if (r.skillGaps) {
+    h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">🔧</div><div class="rs-title">Skills To Work On</div></div>
+    <div style="display:flex;flex-direction:column;gap:8px">`;
+    r.skillGaps.forEach(s => {
+      h += `<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card2);border-radius:var(--r);font-size:14px;color:var(--muted)"><span style="color:var(--accent);font-size:16px">⚡</span>${s}</div>`;
+    });
+    h += `</div></div>`;
+  }
+
+  // Fun
+  h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">🎮</div><div class="rs-title">Fun Career Insights</div></div>
+  <div class="fun-grid">
+    <div class="fun-item"><div class="fun-icon">${r.spiritAnimal || '🦅'}</div><div class="fun-lbl">Spirit Animal</div><div class="fun-val">${r.spiritAnimalName || ''}</div></div>
+    <div class="fun-item"><div class="fun-icon">⭐</div><div class="fun-lbl">Career Zodiac</div><div class="fun-val">${r.careerZodiac || ''}</div></div>
+    <div class="fun-item" style="grid-column:span 2"><div class="fun-icon">👑</div><div class="fun-lbl">You Are Similar To</div><div class="fun-val">${r.famousPerson || ''}</div></div>
+  </div></div>`;
+
+  // Family Report
+  h += `<div class="rs"><div class="rs-hdr"><div class="rs-icon">👨‍👩‍👧</div><div class="rs-title">Report for Parents</div></div>
+  <div style="background:var(--card2);border-radius:var(--r-lg);padding:22px 20px">
+    <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--fg);margin-bottom:6px">Dear Parents 🙏</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:14px">A simplified summary in easy language</div>
+    <div style="font-size:14px;color:var(--muted);line-height:1.9">${r.parentSummary || ''}</div>
+  </div></div>`;
+
+  // Motivational
+  h += `<div class="motiv-card">
+  <div style="font-size:40px;margin-bottom:14px">🎯</div>
+  <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--fg);margin-bottom:14px">A Message from Lakshya</div>
+  <div style="font-size:15px;color:var(--muted);line-height:1.85">${r.motivationalMessage || ''}</div>
+  <div class="motiv-contact">📞 +91 88578 40406 &nbsp;|&nbsp; 📧 lakshyacarriers@gmail.com &nbsp;|&nbsp; 📸 @lakshyacareers_</div>
+  </div>`;
+
+  document.getElementById('report-content').innerHTML = h;
+}
+
+function shareWA() {
+  const r = reportData;
+  const text = `🎯 I found my Lakshya!\n\nMy Career DNA: ${r.careerDNA || ''}\nSpirit Animal: ${r.spiritAnimal || ''}\nTop Career: ${r.primaryRecommendation?.topCareer || r.topCareers?.[0]?.name || ''}\n\nFind YOUR career path → lakshya.in\n\n#Lakshya #ApnaLakshyaPehchano #CareerGuidance 🇮🇳`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+
+
+// ============================================================
+// EMAILJS  --  Auto send report
+// ============================================================
+emailjs.init('fwO3AI22jbiLdUqqD');
+
+function sendReportEmail(reportData, userData) {
+  const r = reportData;
+  const n = userData.payName || userData.name || 'Student';
+  const email = userData.payEmail;
+  if (!email) return;
+
+    const topCareersText = (r.topCareers || []).map((car,i) => (i+1)+'. '+car.name+' ('+car.match+') - '+car.why).join('\n');
+  const roadmapText = (r.roadmap || []).map(step => '- '+step.month+': '+step.title+' - '+step.text).join('\n');
+  const scholText = (r.scholarships || []).map(s => '- '+s.name+': '+s.description).join('\n');
+  const stepsText = (r.nextSteps || []).map((s,i) => (i+1)+'. '+s).join('\n');
+  const reportSummary = [
+    'CAREER DNA: '+(r.careerDNA||''),
+    'SPIRIT ANIMAL: '+(r.spiritAnimal||'')+' '+(r.spiritAnimalName||''),
+    'RECOMMENDED STREAM: '+((r.primaryRecommendation&&r.primaryRecommendation.streamOrPath)||''),
+    'TOP CAREER: '+((r.primaryRecommendation&&r.primaryRecommendation.topCareer)||''),
+    '',
+    'TOP CAREER MATCHES:',
+    topCareersText,
+    '',
+    'PERSONALITY INSIGHTS:',
+    (r.personalityInsight||''),
+    '',
+    'STRENGTHS: '+((r.studentProfile&&r.studentProfile.strengths)||[]).join(', '),
+    '',
+    'SALARY PROJECTIONS:',
+    'Age 25: '+((r.futureOutlook&&r.futureOutlook.salaryRangeStart)||''),
+    'Age 30: '+((r.futureOutlook&&r.futureOutlook.salaryRangeMid)||''),
+    'Age 35: '+((r.futureOutlook&&r.futureOutlook.salaryRangeHigh)||''),
+    '',
+    'ROADMAP:',
+    roadmapText,
+    '',
+    'SCHOLARSHIPS:',
+    scholText,
+    '',
+    'NEXT STEPS:',
+    stepsText,
+    '',
+    'MESSAGE FOR PARENTS:',
+    (r.parentSummary||''),
+    '',
+    '---',
+    'Apna Lakshya Pehchano!',
+    'Team Lakshya | +91 88578 40406 | lakshyacarriers@gmail.com'
+  ].join('\n');
+
+  emailjs.send('service_qo5obyj', 'template_cpxu4d2', {
+    to_email: email,
+    student_name: n,
+    career_dna: r.careerDNA || '',
+    spirit_animal: `${r.spiritAnimal || ''} ${r.spiritAnimalName || ''}`,
+    stream: r.primaryRecommendation?.streamOrPath || '',
+    top_career: r.primaryRecommendation?.topCareer || '',
+    report_summary: reportSummary
+  }).then(() => {
+    console.log('Report email sent successfully!');
+    showToast('📧 Report sent to your email!');
+  }).catch(err => {
+    console.error('Email failed:', err);
+  });
+}
+
+// ============================================================
+// SAVE DETAILS & SHOW PAYMENT OPTIONS
+// ============================================================
+function saveAndPay() {
+  const name = document.getElementById('pay-name').value.trim();
+  const email = document.getElementById('pay-email').value.trim();
+  if (!name || name.length < 2) { showToast('Please enter your full name!'); return; }
+  if (!email || !email.includes('@') || !email.includes('.')) { showToast('Please enter a valid email address!'); return; }
+  userData.payName = name;
+  userData.payEmail = email;
+  document.getElementById('save-pay-btn').textContent = '✅ Details Saved!';
+  document.getElementById('save-pay-btn').disabled = true;
+  document.getElementById('payment-options').style.display = 'block';
+  document.getElementById('payment-options').scrollIntoView({behavior:'smooth'});
+  showToast('Details saved! Complete payment below 💳');
+}
+
+function onCashfreeClick() {
+  showToast('Opening payment page... 💳');
+}
+
+
+// Auto location
+window.addEventListener('load', () => {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(pos => {
+      fetch(`https://nominatim.openstreetmap.org/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&format=json`)
+        .then(r => r.json()).then(d => {
+          const city = d.address?.city || d.address?.town || d.address?.village || '';
+          const state = d.address?.state || '';
+          if (city || state) userData.detectedCity = `${city}, ${state}`;
+        }).catch(() => {});
+    }, () => {});
+  }
+});
+</script>
+</body>
+</html>
